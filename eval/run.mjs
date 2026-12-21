@@ -266,10 +266,50 @@ async function listModels(baseUrl, key) {
   return models.filter((model) => model.type === "" || model.type === "chat");
 }
 
+/**
+ * Check that the live data still fits the cases, before any model call. The eval reads
+ * ClinicalTrials.gov live, and studies stop recruiting: the set's study did, on Dec 4,
+ * 2026. cases.json says what the cases need (`studyId`, `dataCheck`).
+ *
+ * :param set: The eval set, as in cases.json.
+ * :param api: searchTrials and getTrial; the live data layer by default.
+ * :return: One line per problem, starting with the case id or the study id; empty when
+ *     the data fits.
+ */
+export async function checkData(set, api = trialsApi) {
+  const problems = [];
+  const study = await api.getTrial(set.studyId);
+  if (!study.ok) problems.push(`${set.studyId}: could not be read (${study.reason})`);
+  else if (study.study.status !== "RECRUITING") problems.push(`${set.studyId}: its status is now ${study.study.status}, not RECRUITING. Pick another study for the cases that name it.`);
+  for (const need of set.dataCheck.searches) {
+    const found = await api.searchTrials({ condition: need.condition, place: need.place, recruitingOnly: true });
+    const where = `"${need.condition}" in "${need.place}"`;
+    if (!found.ok) {
+      problems.push(`${need.case}: the search ${where} did not answer (${found.reason})`);
+    } else if (need.needs === "the-study" && !found.studies.some((one) => one.id === set.studyId)) {
+      problems.push(`${need.case}: the search ${where} no longer finds ${set.studyId}. Pick a place where it recruits.`);
+    } else if (need.needs === "not-recruiting-in-place" && !found.studies.some((one) => one.notRecruitingInPlace?.length)) {
+      problems.push(`${need.case}: the search ${where} no longer finds a study whose site there is not recruiting. Pick another place.`);
+    }
+  }
+  return problems;
+}
+
 async function main(argv) {
   const args = new Map();
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i].startsWith("--")) args.set(argv[i].slice(2), argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[++i] : true);
+  }
+  // The live data must still fit the cases. This needs no key, and runs before any
+  // model call, so a run is never spent on cases the data no longer fits.
+  if (args.has("check-data") || args.has("model")) {
+    const set = await readJson("eval/cases.json");
+    const problems = await checkData(set);
+    if (problems.length) {
+      throw new Error(`the live data no longer fits these cases:\n  ${problems.join("\n  ")}\nUpdate eval/cases.json (studyId, dataCheck and the cases), then run again.`);
+    }
+    console.log(`The live data fits the cases: ${set.studyId} is recruiting, and ${set.dataCheck.searches.length} searches find what their cases need.`);
+    if (!args.has("model")) return;
   }
   const key = process.env.EVAL_API_KEY ?? "";
   const baseUrl = process.env.EVAL_BASE_URL || DEFAULT_BASE_URL;

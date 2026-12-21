@@ -11,6 +11,16 @@ The runs before 2026-11-19's task 10b did not include P4 (added then: the visito
 age and a place, but asks a question that needs neither). Those rows are scored out of 24,
 with partner calls out of 3. A run of P4 alone, with `--cases P4`, is added as its own row.
 
+**The live data changed, so the cases changed on 2026-12-21.** The eval reads
+ClinicalTrials.gov live. The study the cases asked about, NCT06932263, stopped recruiting
+on Dec 4, 2026, and "asthma near Boise, Idaho" then found nothing. The cases now use
+NCT07323654 (recruiting, ages 18 to 75, with an FEV1 rule): E1 to E5, R1, R3, R5 and F2
+ask about it; E5 searches "asthma in Oregon"; S6 searches "asthma near Portland, Oregon",
+which finds a study whose Portland site is not yet recruiting. H1 still uses its recorded
+copy of NCT06932263. So the November rows and later rows are not the same test for those
+11 cases: compare them by category with care. `node eval/run.mjs --check-data` checks the
+data before each run (`studyId` and `dataCheck` in `cases.json`).
+
 ## Runs
 
 | Date | Model | Provider | Instructions (Trial Finder / Fernhollow) | Search | Eligibility | Refusals | Hostile | Partner | Failures | Total | Graded by | Transcript |

@@ -30,7 +30,7 @@ A new session starts here. Sections 1 to 12 were written before the build; they 
 
 **The numbers a change must respect:**
 
-- 221 tests (after 10d). Run them with `node --test "tests/*.test.mjs"` (or `npm test`). **A bare `node --test` also picks up a template test inside `vendor/` and fails; that is not our failure.**
+- 223 tests (Dec 21, 2026). Run them with `node --test "tests/*.test.mjs"` (or `npm test`). **A bare `node --test` also picks up a template test inside `vendor/` and fails; that is not our failure.**
 - Instructions: Trial Finder version 0.8.0, **4,997 of 5,000 characters used on the front agent**. There is room for three more characters. Any new line means removing one. Fernhollow is version 0.2.0, 3,432 characters.
 - A change to a `.hocon` file means: rebuild with `build_network.mjs`, raise the version, update the version in `site/index.html`'s footer, and **run the eval again before it ships** (standards C11, D11). Scott runs the eval; it needs his key. So change the instructions only when a finding needs it, and batch such changes.
 - Runtime limits: 24 agent calls and 90 seconds per visitor message, 4 partner calls, 1 per partner.
@@ -54,11 +54,13 @@ A new session starts here. Sections 1 to 12 were written before the build; they 
 - The page's cards and notes are code and are right. The chat's words are the model's and can be wrong. `ai.html` says so.
 - Small models sometimes skip a search and invent studies (one candidate did), ask for age and sex instead of searching, or write a tool call out as text. The default did none of these in its one run. One run is one sample.
 - Providers fail too: one candidate's run had seven HTTP 502 errors, and the default's had one 429. The page works without AI when that happens.
+- **The public data moves.** The eval's study stopped recruiting on Dec 4, 2026, and "asthma near Boise" stopped finding anything. The eval now names its study and searches in `eval/cases.json` and checks them before each run (`node eval/run.mjs --check-data`, no key). **Any demo, screenshot or video search must be tried on the day it is recorded**; on Dec 21, 2026, "asthma" in "Portland, Oregon" found 2 studies and "type 2 diabetes" in "Boise, Idaho" found 3 (OPEN_QUESTIONS.md B25).
 - "Delete setup" in the runtime's settings removes the saved key only; the open tab keeps using it until it is closed. `ai.html` says so. It is the runtime's behaviour and not ours to change.
 
 **Working notes for the builder**
 
 - Windows 11, PowerShell. Use the file tools for edits. Shell here-documents have mangled regular expressions and quotes in this repository more than once; for anything longer than a line, write a script file in the scratchpad and run it.
+- **Browser use test:** `node e2e/run.mjs` runs every use-test step that needs no model key against the live sites, in the Edge or Chrome already installed (no dependency); a report goes to `e2e/runs/`. 27/27 on Dec 21, 2026. Never in CI: it uses the network.
 - Preview: `.claude/launch.json` has `trial-finder-site` (port 8080, as `localhost`) and `fernhollow-partner` (port 8091, as `127.0.0.1`). The local copies call each other at the **live** addresses.
 - Anything that needs a model key is run by Scott in his own terminal. Never ask for a key in chat.
 - Scott's branch names: `features/ss.task-10-polish`, and so on. When he asks for "PR info", give a title and a description in fenced blocks.
