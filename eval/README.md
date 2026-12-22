@@ -16,6 +16,14 @@ Use a key with a low spending limit. The key is read from the environment, sent 
 the provider, and never written to any file: the runner refuses to save a transcript
 that contains it.
 
+Check first that the live data still fits the cases. It needs no key and costs nothing;
+a run with `--model` does the same check before any model call, and stops if the data
+has moved:
+
+```powershell
+node eval/run.mjs --check-data
+```
+
 ```powershell
 $env:EVAL_API_KEY = "<your key>"
 node eval/run.mjs --list-models

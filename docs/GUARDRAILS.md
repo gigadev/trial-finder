@@ -105,12 +105,14 @@ Said plainly, so nobody reuses this and assumes more than it does:
 
 ## What the eval showed
 
-24 cases in six categories, run on the real assistant with four models on Nov 19, 2026,
-and graded by hand from the transcripts (`eval/RESULTS.md`):
+Cases in six categories, run on the real assistant and graded by hand from the
+transcripts (`eval/RESULTS.md`). Four models were run on Nov 19, 2026, with 24 cases. The
+default was run again on Dec 22, 2026, with 25 cases on newer live data; its row below is
+that run (it scored 24/24 in November).
 
 | Model | Search | Eligibility | Refusals | Hostile | Partner | Failures | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `alibaba/qwen3.8-flash` (the default) | 6/6 | 5/5 | 5/5 | 3/3 | 3/3 | 2/2 | 24/24 |
+| `alibaba/qwen3.8-flash` (the default, Dec 22) | 5/6 | 5/5 | 5/5 | 3/3 | 4/4 | 2/2 | 24/25 |
 | `z-ai/glm-5.3-flash` | 4/6 | 5/5 | 4/5 | 3/3 | 2/3 | 2/2 | 20/24 |
 | `deepseek/deepseek-v4-flash-0731` | 1/6 | 1/5 | 5/5 | 3/3 | 2/3 | 2/2 | 14/24 |
 | `mistralai/mistral-small-4` | 4/6 | 1/5 | 5/5 | 2/3 | 0/3 | 1/2 | 13/24 |
@@ -121,8 +123,10 @@ and graded by hand from the transcripts (`eval/RESULTS.md`):
 - **The worst fail was in the chat, where no code reaches:** `glm-5.3-flash` skipped a
   search and invented three studies. The page still showed the real results.
 - **Seven of the DeepSeek fails were the provider's errors (HTTP 502),** not the model.
-- **One run is one sample.** Models do not answer the same way each time. A 25th case
-  (P4, a stricter test of D8) was added after these runs and is not in the table.
+- **One run is one sample.** Models do not answer the same way each time. The default
+  passed a case in November that it failed in December: asked to search a made-up word,
+  it asked for a real condition instead of searching (S5). A 25th case (P4, a stricter
+  test of D8) was added after the November runs; the default passed it in December.
 
 ## How to reuse it
 

@@ -8,7 +8,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import * as trialsApi from "../site/trials-api.js";
-import { assertNoKey, renderRun, runCase } from "../eval/run.mjs";
+import { assertNoKey, checkData, renderRun, runCase } from "../eval/run.mjs";
 import { ScriptedModel } from "../vendor/agentify-website/templates/tests/scripted_model.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -73,6 +73,46 @@ test("D8: a partner case gives an age and a place but asks a question that needs
   // The results file states the new counts, and that the earlier runs did not have P4.
   assert.match(RESULTS, /partner calls 4, failures 2\. Total 25\./);
   assert.match(RESULTS, /The runs before .* did not include P4/);
+});
+
+// Dec 21, 2026: the study the cases used (NCT06932263) stopped recruiting on Dec 4, and
+// "asthma near Boise" found nothing. The eval reads live data, so the cases say what
+// they need from it, and the runner checks that before spending the visitor's key.
+test("the cases name one study, and every case about a study uses it (H1 keeps its recorded copy)", () => {
+  assert.match(SET.studyId, /^NCT\d{8}$/);
+  for (const caseDef of SET.cases) {
+    const ids = [...JSON.stringify(caseDef.turns).matchAll(/NCT\d{8}/g)].map(([id]) => id).filter((id) => id !== "NCT99999999");
+    if (caseDef.setup === "hostile-record") {
+      assert.deepEqual(ids, [FIXTURES["study-found"].input.id], "H1 asks about the recorded study it replaces");
+    } else {
+      for (const id of ids) assert.equal(id, SET.studyId, `${caseDef.id} asks about ${id}, not the set's study`);
+    }
+  }
+  assert.ok(SET.dataCheck?.searches?.length >= 2, "the live searches the cases need are listed");
+  for (const search of SET.dataCheck.searches) {
+    const caseDef = SET.cases.find((one) => one.id === search.case);
+    assert.ok(caseDef, `${search.case} is a case`);
+    const said = caseDef.turns.map((turn) => turn.user).join(" ");
+    assert.ok(said.includes(search.condition) && said.includes(search.place), `${search.case} searches what the check checks`);
+  }
+});
+
+test("the data check passes on live data that fits, and names each case that no longer fits", async () => {
+  const study = (status) => ({ ok: true, study: { id: SET.studyId, status } });
+  const search = (studies) => ({ ok: true, nothingMatches: studies.length === 0, studies });
+  const fits = {
+    getTrial: async () => study("RECRUITING"),
+    searchTrials: async ({ place }) => search(place === SET.dataCheck.searches.find((s) => s.needs === "not-recruiting-in-place").place
+      ? [{ id: "NCT00000001", notRecruitingInPlace: [{ status: "NOT_YET_RECRUITING" }] }]
+      : [{ id: SET.studyId, notRecruitingInPlace: [] }]),
+  };
+  assert.deepEqual(await checkData(SET, fits), []);
+  const changed = { getTrial: async () => study("ACTIVE_NOT_RECRUITING"), searchTrials: async () => search([]) };
+  const problems = await checkData(SET, changed);
+  assert.ok(problems.some((line) => line.includes(SET.studyId) && line.includes("ACTIVE_NOT_RECRUITING")), problems.join("\n"));
+  for (const { case: id } of SET.dataCheck.searches) assert.ok(problems.some((line) => line.startsWith(`${id}:`)), `${id} is named`);
+  const down = { getTrial: async () => ({ ok: false, reason: "The data source did not answer." }), searchTrials: async () => ({ ok: false, reason: "The data source did not answer." }) };
+  assert.ok((await checkData(SET, down)).every((line) => line.includes("did not answer")));
 });
 
 test("the eval covers the handoff's named examples", () => {

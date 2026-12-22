@@ -10,3 +10,6 @@ key.env
 
 .DS_Store
 Thumbs.db
+
+# The browser use test's print previews: made on every run, read and not kept.
+e2e/runs/*/*.pdf

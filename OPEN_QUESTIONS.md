@@ -811,6 +811,29 @@ the builder listed (Nov 19, 2026). No instruction changed, so no eval re-run.
   screenshots of real use, the trademark checks, decision 3, T8, confirming the eval
   grades, and the About page name (B17).
 
+### B25. Dec 21, 2026: the live data moved; the eval checks it now
+
+- **What happened:** NCT06932263, the asthma study 11 eval cases asked about, stopped
+  recruiting on Dec 4, 2026 (now "active, not recruiting", no recruiting sites), and
+  "asthma near Boise, Idaho" found nothing. Found by the new browser use test, not by a
+  visitor. The site behaved correctly: it said no studies match.
+- **The cases now use NCT07323654:** recruiting, ages 18 to 75 in the same words E3
+  expects, and a pre-bronchodilator FEV1 rule for E4. E5 searches "asthma in Oregon",
+  which finds it; S6 searches "asthma near Portland, Oregon", which finds a study whose
+  Portland site is not yet recruiting, the case S6 was written for. H1 keeps its recorded
+  copy of NCT06932263; F2 moved for consistency (its record is made to fail anyway).
+- **The runner checks the data first** (`checkData` in `eval/run.mjs`, `studyId` and
+  `dataCheck` in `cases.json`): before any model call, and alone with
+  `--check-data`, no key. It stops with the case ids that no longer fit. Tested with
+  stand-in data in `tests/eval.test.mjs`.
+- **Chosen over recorded data for the eval:** the eval tests the assistant against what
+  a visitor would really get, so it stays live; the unit tests stay on recordings.
+- **The November rows are not the same test** for those 11 cases; `eval/RESULTS.md` says
+  so. Scott's next run is the first on the new cases.
+- **The browser use test** (`e2e/run.mjs`) also searched asthma in Boise; it now searches
+  asthma in Portland, Oregon, and its failure message says when the data has moved.
+- **For task 11:** try every demo search on the day of recording.
+
 ---
 
 ## C. Decisions waiting on Scott
