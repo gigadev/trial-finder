@@ -225,6 +225,9 @@ AssistantMount.multilineChat = () => {
   area.setAttribute("autocomplete", "off");
   area.setAttribute("aria-label", "Your message to the assistant. Enter sends; Shift and Enter starts a new line.");
   area.setAttribute("placeholder", box.getAttribute("placeholder") ?? "Type a request…");
+  // The challenge's Stage 1 check looks for the runtime's box, which is hidden here; this
+  // mark points it at the box a visitor uses (its conformance/README.md, Dec 2026).
+  area.setAttribute("data-agent-check", "input");
   box.setAttribute("hidden", "");
   box.setAttribute("tabindex", "-1");
   box.setAttribute("aria-hidden", "true");

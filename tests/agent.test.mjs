@@ -1070,6 +1070,9 @@ test("the multi-line message box copies into the runtime's box and presses its S
   assert.equal(box.getAttribute("tabindex"), "-1");
   assert.equal(area.getAttribute("autocomplete"), "off");
   assert.ok(area.getAttribute("aria-label").includes("Enter sends"));
+  // The challenge's Stage 1 check can't use the hidden runtime box; the mark sends it here.
+  assert.equal(area.getAttribute("data-agent-check"), "input");
+  assert.equal(box.getAttribute("data-agent-check"), null);
 
   // Line breaks become spaces, because the runtime's box is one line.
   area.value = "Find asthma studies\n  near Portland, Oregon";
