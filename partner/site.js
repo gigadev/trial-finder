@@ -41,6 +41,8 @@ export class AssistantMount {
       // Comforts only. If the runtime's chat markup changes, the chat still works as the
       // runtime made it, so a failure here does not count as a failed boot.
       try {
+        AssistantMount.showHelp();
+        AssistantMount.connectFullScreen();
         AssistantMount.quietChatBox();
         AssistantMount.multilineChat();
         AssistantMount.keyboardAgents();
@@ -54,6 +56,87 @@ export class AssistantMount {
     }
   }
 }
+
+/**
+ * Show the page's own help around the assistant: how to add and remove a key, the
+ * full-screen button, and how long answers take. They start hidden, so a page whose
+ * runtime failed to load does not describe controls that are not there. The words are
+ * fixed text: this reads nothing about the visitor's key (D2).
+ */
+AssistantMount.showHelp = () => {
+  for (const id of ["key-steps", "chat-tools", "chat-hint"]) {
+    document.getElementById(id).hidden = false;
+  }
+};
+
+/** The full-screen button's words, off and on. */
+AssistantMount.FULL_SCREEN = Object.freeze({ off: "Full-screen chat", on: "Back to the page" });
+
+/** The elements made inert while the chat is full screen, to give back afterwards. */
+AssistantMount.inerted = [];
+
+/**
+ * Every element beside the frame, the frame's parent, and so on up to <body>: what the
+ * full-screen chat covers. Elements already inert are left out, so they stay inert.
+ *
+ * :param frame: The chat frame.
+ * :return: The elements to make inert.
+ */
+AssistantMount.besideFrame = (frame) => {
+  const found = [];
+  for (let node = frame; node?.parentElement; node = node.parentElement) {
+    for (const sibling of node.parentElement.children) {
+      if (sibling !== node && !sibling.hasAttribute("inert")) found.push(sibling);
+    }
+  }
+  return found;
+};
+
+/**
+ * Show the chat full screen, or back in the page. On a phone the chat box is small, and a
+ * long answer was hard to read in it (Scott's use test, Dec 23, 2026). Full screen works
+ * like a dialog: the rest of the page is inert, so Tab and a screen reader stay in the
+ * chat, and Escape or the same button goes back. Focus stays on the button.
+ *
+ * :param on: True for full screen.
+ * :return: Whether the chat is now full screen.
+ */
+AssistantMount.setFullScreen = (on) => {
+  const frame = document.getElementById("chat-frame");
+  const button = document.getElementById("chat-full");
+  if ((frame.getAttribute("data-full") === "true") === on) return on;
+  if (on) {
+    frame.setAttribute("data-full", "true");
+    frame.setAttribute("role", "dialog");
+    frame.setAttribute("aria-modal", "true");
+    frame.setAttribute("aria-label", "The chat, full screen");
+    AssistantMount.inerted = AssistantMount.besideFrame(frame);
+    for (const node of AssistantMount.inerted) node.setAttribute("inert", "");
+    document.documentElement?.setAttribute("data-chat-full", "true");
+  } else {
+    for (const name of ["data-full", "role", "aria-modal", "aria-label"]) frame.removeAttribute(name);
+    for (const node of AssistantMount.inerted) node.removeAttribute("inert");
+    AssistantMount.inerted = [];
+    document.documentElement?.removeAttribute("data-chat-full");
+  }
+  button.textContent = on ? AssistantMount.FULL_SCREEN.on : AssistantMount.FULL_SCREEN.off;
+  button.focus();
+  return on;
+};
+
+/** Connect the full-screen button, and Escape to leave full screen. */
+AssistantMount.connectFullScreen = () => {
+  const frame = document.getElementById("chat-frame");
+  document.getElementById("chat-full").addEventListener("click", () => {
+    AssistantMount.setFullScreen(frame.getAttribute("data-full") !== "true");
+  });
+  frame.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && frame.getAttribute("data-full") === "true") {
+      event.preventDefault();
+      AssistantMount.setFullScreen(false);
+    }
+  });
+};
 
 /**
  * Ask the visitor, with the runtime's consent card, whether to contact a partner site.

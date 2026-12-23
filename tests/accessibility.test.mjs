@@ -56,7 +56,7 @@ for (const [file, css] of Object.entries(SHEETS)) {
   test(`${file}: every text colour has at least 4.5:1 on the backgrounds it is used on`, () => {
     const v = variables(css);
     const notAdvice = property(css, ".not-advice", "background");
-    const hover = property(css, "button:hover", "background");
+    const hover = property(css, "button:where(:not(#agent-app *)):hover", "background");
     const pairs = [
       ["ink", v.ink, v.paper], ["ink on the page", v.ink, v.page], ["ink on warnings", v.ink, v["warn-bg"]],
       ["ink on the not-advice line", v.ink, notAdvice],
@@ -77,6 +77,19 @@ for (const [file, css] of Object.entries(SHEETS)) {
       const ratio = contrast(fg, bg);
       assert.ok(ratio >= 4.5, `${name}: ${fg} on ${bg} is ${ratio.toFixed(2)}:1`);
     }
+  });
+
+  test(`${file}: the page's hover colour stays off the assistant's buttons`, () => {
+    // A page-wide button:hover turned the assistant's white-on-colour buttons pale, and a
+    // later "revert-layer" turned them browser grey, as no sheet uses layers (Scott's use
+    // test, Dec 23, 2026). The rule now skips #agent-app, and is no stronger than before,
+    // so button.primary:hover still wins on the page.
+    assert.equal(/(^|\n|\})\s*button:hover\s*\{/.test(css), false, "no bare button:hover");
+    assert.equal(css.includes("revert-layer"), false);
+    assert.match(css, /\nbutton:where\(:not\(#agent-app \*\)\):hover \{/);
+    assert.match(css, /\nbutton\.primary:hover \{/);
+    // Our own buttons inside the assistant get the page's hover back.
+    assert.equal(property(css, "#agent-app .page-button:hover", "background"), property(css, "button:where(:not(#agent-app *)):hover", "background"));
   });
 
   test(`${file}: control edges and the focus ring have at least 3:1`, () => {

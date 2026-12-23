@@ -834,6 +834,38 @@ the builder listed (Nov 19, 2026). No instruction changed, so no eval re-run.
   asthma in Portland, Oregon, and its failure message says when the data has moved.
 - **For task 11:** try every demo search on the day of recording.
 
+### B26. Dec 23, 2026: fixes from Scott's use test with his key
+
+Found in Scott's own test on the live sites (desktop and a real phone). All fixes are in our
+files; the runtime is unchanged. No `.hocon` changed, so the instructions stay at 0.8.0 /
+0.2.0 and no eval re-run is needed: the eval runs Fernhollow as a partner, without its read
+action, so the new topic links do not reach it.
+
+- **The key panel was hard to use** (the runtime's): it did not say a provider was set, its
+  provider buttons looked like choices but open other sites, "awaiting verification" sounded
+  like a task, "Invalid API key" came as raw JSON, and Delete setup was two folds down and left
+  the key in the box. Now a short "How to add your key" block above it, on both sites, says
+  each of these in plain words. It shows only once the runtime loads.
+- **Hover turned the assistant's buttons grey.** The `revert-layer` meant to undo the page's
+  hover fell back to the browser's default, as no sheet uses layers. The page's hover rule now
+  skips `#agent-app`, inside `:where()` so it is no stronger than before. Tested.
+- **On a phone, the notice was out of sight** when the assistant searched: the browser keeps
+  the typing box in view. A prompt under the chat now says the notice is waiting, with a button
+  that goes to it; answering brings focus back to the chat.
+- **Long answers were cramped on a phone.** A "Full-screen chat" button shows the chat over
+  the whole screen, like a dialog (the rest of the page inert, Escape or the same button to
+  leave). A line under the chat says answers can take up to a minute: send once and wait.
+  Tapping Send again while it runs adds the words to the running turn (the runtime's steering).
+- **Fernhollow's topic links were bare "#studies"**, shown raw in the chat or wrapped in a
+  made-up path (`/support_desk#appointments`). The read action now gives full addresses on
+  Fernhollow's site. **A test changed with it:** the D4 source check now lets Fernhollow's
+  scripts name Fernhollow's own hosted address; it is the site itself, nothing fetches it, and
+  every other origin is still refused.
+- **Not done:** "sheet" to "page" in the wording. Scott did not choose; it stays "sheet".
+- **Seen and left:** the model's own wording in Fernhollow's answers ("declined on the
+  confirmation card", an unasked "Yes"). Instructions-only, and not worth a version and an eval
+  run before the deadline.
+
 ---
 
 ## C. Decisions waiting on Scott

@@ -12,7 +12,7 @@ import { ActionRegistry } from "../partner/runtime/actions.js";
 import { AgentNetwork, validateNetwork } from "../partner/runtime/kernel.js";
 import { buildToolTable, runAgent } from "../partner/runtime/runner.js";
 import { TraceBus } from "../partner/runtime/trace.js";
-import { App, SITE, TOPICS, TRIAL_FINDER_URL } from "../partner/support-data.js";
+import { App, FERNHOLLOW_URL, SITE, TOPICS, TRIAL_FINDER_URL } from "../partner/support-data.js";
 import { registerActions } from "../partner/support-actions.js";
 import { StubDocument } from "../vendor/agentify-website/templates/tests/stub_document.mjs";
 import { ScriptedModel } from "../vendor/agentify-website/templates/tests/scripted_model.mjs";
@@ -121,7 +121,16 @@ test("its one action is a read: it returns the page's own topics and partner lin
   assert.deepEqual(all.partners, [{ name: "Trial Finder", link: TRIAL_FINDER_URL }]);
   assert.equal(all.demonstration, true);
   const one = model.toolResults(2).at(-1).result;
-  assert.deepEqual(one.topics.map((topic) => [topic.id, topic.link]), [["appointments", "#appointments"]]);
+  assert.deepEqual(one.topics.map((topic) => [topic.id, topic.link]), [["appointments", "https://fernhollow-asthma-friends.pages.dev/#appointments"]]);
+  // Every topic link is a full address on this site, to a section the page draws. A bare
+  // "#studies" was shown raw in the chat, and a made-up path was written around it
+  // (Scott's use test, Dec 23, 2026).
+  for (const topic of all.topics) {
+    assert.equal(topic.link, `${FERNHOLLOW_URL}#${topic.id}`);
+    assert.equal(new URL(topic.link).origin, "https://fernhollow-asthma-friends.pages.dev");
+    assert.equal(new URL(topic.link).pathname, "/");
+  }
+  assert.ok(document.getElementById("topics").children.some((section) => section.getAttribute("id") === "appointments"));
   const refused = model.calls[3].messages.filter((message) => message.role === "tool").at(-1).content;
   assert.match(refused, /^Error from tool 'website_get_support_topics'/, "a topic it does not have is refused by the schema");
   assert.equal(JSON.stringify(App.page.getState()), before);

@@ -195,7 +195,10 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+/* The page's own buttons only. The assistant's buttons keep the runtime's colours: a
+   page-wide hover turned its white-on-colour buttons pale or grey (Scott's use test,
+   Dec 23, 2026). :where() keeps this rule as weak as plain button:hover. */
+button:where(:not(#agent-app *)):hover {
   background: #e6f0e6;
 }
 
@@ -402,6 +405,57 @@ button.primary:hover {
 #agent-app .ns-inputbar #ns-input[hidden] { display: none; }
 #agent-app .ns-chat { background: var(--ns-bg); }
 
+/* The page's help around the assistant (site.js shows it once the runtime is there). */
+.key-steps {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ns-border, #c3cad3);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.key-steps h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.key-steps ol { margin: 0 0 0.5rem; padding-left: 1.4rem; }
+.key-steps li { margin-bottom: 0.3rem; }
+.key-steps p { margin: 0; }
+.chat-tools { display: flex; justify-content: flex-end; margin-top: 0.5rem; }
+.chat-hint,
+.notice-waiting { margin: 0.5rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+.notice-waiting {
+  padding: 0.6rem 0.75rem;
+  border-left: 4px solid var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--ink);
+}
+/* Our buttons inside the assistant look like the page's buttons. */
+#agent-app .page-button { min-height: 2.75rem; font-weight: 600; }
+#agent-app .page-button:hover { background: #e6f0e6; }
+.notice-waiting .page-button { margin-left: 0.25rem; }
+
+/* The chat full screen (site.js, setFullScreen): it covers the page, which is inert. */
+html[data-chat-full] { overflow: hidden; }
+#agent-app #chat-frame[data-full="true"] {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--paper);
+}
+#agent-app #chat-frame[data-full="true"] .chat-tools { margin-top: 0; }
+/* Full screen is for reading: the hint stays in the page view only. */
+#agent-app #chat-frame[data-full="true"] .chat-hint { display: none; }
+#agent-app.ns-composed-app #chat-frame[data-full="true"] [data-ns-slot="chat"] {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+}
+#agent-app.ns-composed-app #chat-frame[data-full="true"] [data-ns-slot="chat"] > .ns-chat { flex: 1 1 auto; height: auto; }
+
 /* This site's form and button rules would stretch or restyle the runtime's controls. */
 #agent-app input[type="checkbox"],
 #agent-app input[type="radio"] { width: auto; min-height: 0; }
@@ -425,7 +479,6 @@ button.primary:hover {
 #agent-app summary { padding-block: 0.6rem; }
 /* The runtime's "What is an API key" link sits on its own line: give it room to tap. */
 #agent-app .ns-key-help > a { display: inline-block; padding-block: 0.6rem; }
-#agent-app button:hover { background: revert-layer; }
 #agent-app .ns-devtoggle:not(.on):hover,
 #agent-app .ns-modal-close:hover { background: transparent; }
 #agent-app .ns-msg { overflow-wrap: break-word; }

@@ -156,7 +156,8 @@ export class TrialFinderPage {
       "results-heading", "results-summary", "results-list", "more-results", "results-source", "study",
       "study-heading", "study-body", "study-close", "shortlist-heading", "shortlist-empty", "shortlist-list",
       "shortlist-error", "make-sheet", "sheet", "sheet-heading", "sheet-body", "sheet-questions", "sheet-error",
-      "sheet-update", "sheet-print", "sheet-close", "jump-links", "jump-list", "assistant-heading"]) {
+      "sheet-update", "sheet-print", "sheet-close", "jump-links", "jump-list", "assistant-heading",
+      "notice-waiting"]) {
       this.nodes[id] = document.getElementById(id);
     }
     this.connectButtons();
@@ -690,6 +691,10 @@ export class TrialFinderPage {
 
   renderNotice() {
     this.nodes.notice.hidden = this.pendingNotice === null;
+    // The same wait, said under the chat. On a phone the notice can be far above the
+    // chat, and the browser keeps the typing box in view rather than scroll to it
+    // (Scott's use test, Dec 23, 2026). site.js connects its button.
+    this.nodes["notice-waiting"].hidden = this.pendingNotice === null;
   }
 
   renderSearch() {

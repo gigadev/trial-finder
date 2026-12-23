@@ -89,6 +89,15 @@
       <p class="assistant-note" id="assistant-note">The assistant runs in your browser on your own AI provider key. What you type to it, and the study records it reads, go to the AI provider you choose in the settings below, at that provider's prices. Nothing goes to this site.</p>
       <p class="not-advice">This is information, not medical advice. It cannot tell you whether you can join a study. Ask your doctor or the study team.</p>
       <p class="status" id="assistant-status" role="status">Loading the assistant… If this message stays, the assistant could not load. The search form above still works.</p>
+      <div class="key-steps" id="key-steps" hidden>
+        <h3>How to add your key</h3>
+        <ol>
+          <li>Open <strong>AI model settings</strong> below. It is already set up for Otari.</li>
+          <li>Paste your key in the <strong>API key</strong> box, then press <strong>Save and start</strong>. The buttons with provider names only open each provider's own site, where you can make a key.</li>
+          <li>"Awaiting verification" is normal: your first message checks the key. If you see "Invalid API key", paste the key again.</li>
+        </ol>
+        <p>To remove your key: open AI model settings, then Advanced settings, and choose <strong>Delete setup</strong>. Then close the tab. The key stays in use in an open tab until you close it.</p>
+      </div>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <!-- Settings come before the chat on purpose: the key field is a password field,
@@ -97,7 +106,16 @@
         <!-- Who is working shows as a slim strip above the chat, so the chat can use the
              full width. The Developer toggle shows the execution log here instead. -->
         <div data-ns-slot="agents"></div>
-        <div data-ns-slot="chat"></div>
+        <!-- The chat in a frame of ours: site.js can show it full screen, with the hint and
+             the notice prompt below it. The runtime finds its slot anywhere in #agent-app. -->
+        <div class="chat-frame" id="chat-frame">
+          <div class="chat-tools" id="chat-tools" hidden>
+            <button type="button" class="page-button" id="chat-full">Full-screen chat</button>
+          </div>
+          <div data-ns-slot="chat"></div>
+          <p class="notice-waiting" id="notice-waiting" role="status" hidden>The assistant is waiting for you to answer the notice about sending your search words. <button type="button" class="page-button" id="notice-go">Go to the notice</button></p>
+          <p class="chat-hint" id="chat-hint" hidden>Answers can take up to a minute. Send your message once, then wait: a grey line in the chat shows what the assistant is doing.</p>
+        </div>
       </div>
     </section>
 
