@@ -11,6 +11,11 @@
 /** Where Trial Finder lives. */
 export const TRIAL_FINDER_URL = "https://trial-finder.pages.dev/";
 
+/** Where this site lives. Topic links are full addresses on it: given only "#appointments",
+ * the model wrote a bare "(#studies)", or made up a page such as "/support_desk#appointments"
+ * (Scott's use test, Dec 23, 2026). */
+export const FERNHOLLOW_URL = "https://fernhollow-asthma-friends.pages.dev/";
+
 export const TOPICS = Object.freeze([
   {
     id: "about",
@@ -77,7 +82,7 @@ export class SupportPage {
     return structuredClone({
       site: SITE.name,
       demonstration: SITE.demonstration,
-      topics: topics.map((topic) => ({ id: topic.id, title: topic.title, link: `#${topic.id}`, text: topic.paragraphs.join(" ") })),
+      topics: topics.map((topic) => ({ id: topic.id, title: topic.title, link: `${FERNHOLLOW_URL}#${topic.id}`, text: topic.paragraphs.join(" ") })),
       partners: [SITE.trialFinder],
     });
   }

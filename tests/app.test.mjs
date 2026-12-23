@@ -119,15 +119,19 @@ function focusedIds(document) {
 test("D6: the first search sends nothing until the visitor continues", async () => {
   const { page, node, requests } = makePage();
   assert.equal(node("notice").hidden, true);
+  assert.equal(node("notice-waiting").hidden, true, "no prompt under the chat before a search");
   const pending = page.searchStudies(DIABETES);
   await settle();
   assert.equal(node("notice").hidden, false, "the notice is shown");
+  // The same wait is said under the chat, where a phone visitor is looking (Dec 23, 2026).
+  assert.equal(node("notice-waiting").hidden, false, "and the prompt under the chat");
   assert.equal(requests.length, 0, "nothing is sent while the notice waits");
   assert.equal(page.getState().notice.waiting, true);
   node("notice-continue").dispatch("click");
   const result = await pending;
   assert.equal(result.ok, true);
   assert.equal(node("notice").hidden, true);
+  assert.equal(node("notice-waiting").hidden, true, "the prompt goes with the notice");
   assert.ok(requests.length >= 1);
   assert.ok(requests.every((url) => url.startsWith("https://clinicaltrials.gov/api/v2/")));
 });

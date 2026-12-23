@@ -1095,6 +1095,82 @@ test("the multi-line message box copies into the runtime's box and presses its S
   assert.equal(clicks, 1);
 });
 
+test("once the runtime is there, the page shows how to add and remove a key, and how long answers take", async () => {
+  // Scott's use test, Dec 23, 2026: the runtime's panel did not say the provider was set,
+  // its provider buttons looked like choices, and Delete setup was two folds down.
+  for (const id of ["key-steps", "chat-tools", "chat-hint"]) {
+    assert.match(HTML, new RegExp(`id="${id}" hidden`), `#${id} starts hidden, for a page whose runtime failed`);
+  }
+  const steps = HTML.slice(HTML.indexOf('id="key-steps"'), HTML.indexOf('<div id="agent-app">'));
+  for (const words of ["It is already set up for Otari.", "only open each provider's own site", "\"Awaiting verification\" is normal", "\"Invalid API key\", paste the key again",
+    "then Advanced settings, and choose <strong>Delete setup</strong>", "The key stays in use in an open tab until you close it."]) {
+    assert.ok(steps.includes(words), words);
+  }
+  assert.ok(HTML.includes("Answers can take up to a minute. Send your message once, then wait"));
+  // Otari is the address both sites are set up for.
+  assert.equal(MANIFEST.llm_router.byok_router, "https://api.otari.ai/api/v1");
+  document.getElementById("key-steps").hidden = true;
+  AssistantMount.showHelp();
+  for (const id of ["key-steps", "chat-tools", "chat-hint"]) assert.equal(document.getElementById(id).hidden, false, `#${id} is shown`);
+});
+
+test("the chat goes full screen and back: the button, Escape, and the rest of the page inert", () => {
+  const frame = document.getElementById("chat-frame");
+  const button = document.getElementById("chat-full");
+  // The boot test above connected the button, as start() does; once only.
+  assert.equal(button.handlers.click.length, 1);
+  button.dispatch("click");
+  assert.equal(frame.getAttribute("data-full"), "true");
+  assert.equal(frame.getAttribute("role"), "dialog");
+  assert.equal(frame.getAttribute("aria-modal"), "true");
+  assert.equal(button.textContent, AssistantMount.FULL_SCREEN.on);
+  assert.equal(button.focused, true, "focus stays on the button");
+  frame.dispatch("keydown", { key: "Escape" });
+  assert.equal(frame.getAttribute("data-full"), null, "Escape goes back to the page");
+  assert.equal(frame.getAttribute("role"), null);
+  assert.equal(button.textContent, AssistantMount.FULL_SCREEN.off);
+  button.dispatch("click");
+  button.dispatch("click");
+  assert.equal(frame.getAttribute("data-full"), null, "the button goes back too");
+  frame.dispatch("keydown", { key: "Escape" });
+  assert.equal(frame.getAttribute("data-full"), null, "Escape in the page does nothing");
+
+  // What full screen makes inert: everything beside the frame, its parent, and so on up.
+  // Elements already inert stay so afterwards.
+  const node = (name, ...children) => {
+    const made = { name, children, attributes: new Set(), parentElement: null };
+    made.hasAttribute = (attribute) => made.attributes.has(attribute);
+    for (const child of children) child.parentElement = made;
+    return made;
+  };
+  const chat = node("chat-frame");
+  const agents = node("agents");
+  const app = node("agent-app", agents, chat);
+  const search = node("search");
+  const quiet = node("already-inert");
+  quiet.attributes.add("inert");
+  const main = node("main", search, app, quiet);
+  const header = node("header");
+  node("body", header, main);
+  assert.deepEqual(AssistantMount.besideFrame(chat).map((found) => found.name), ["agents", "search", "header"]);
+});
+
+test("the prompt under the chat goes to the notice, and answering it comes back to the chat", () => {
+  const message = { focused: false, focus() { this.focused = true; } };
+  document.provide("#assistant-message", [message]);
+  const heading = document.getElementById("notice-heading");
+  heading.focused = false;
+  AssistantMount.setFullScreen(true);
+  AssistantMount.goToNotice();
+  assert.equal(document.getElementById("chat-frame").getAttribute("data-full"), null, "full screen ends first");
+  assert.equal(heading.focused, true, "focus moves to the notice, which brings it into view");
+  AssistantMount.backToChat();
+  assert.equal(message.focused, true, "after the answer, focus is back in the chat");
+  message.focused = false;
+  AssistantMount.backToChat();
+  assert.equal(message.focused, false, "only after coming from the chat");
+});
+
 test("the settings come before the chat, so no text box precedes the key field", () => {
   // Chrome offered saved logins in the chat box when it came before the runtime's
   // password-type key field (Scott's test, Nov 18, 2026).

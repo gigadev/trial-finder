@@ -29,7 +29,10 @@ const NOT_OURS = new Set(["runtime", "bridge", ".well-known"]);
  */
 const SITES = [
   { dir: "site", links: new Set(["https://clinicaltrials.gov"]), scripts: new Set(["https://clinicaltrials.gov"]) },
-  { dir: "partner", links: new Set(["https://trial-finder.pages.dev"]), scripts: new Set(["https://trial-finder.pages.dev"]) },
+  // Fernhollow's scripts also name its own hosted address: the read action gives topic
+  // links as full addresses on it (Dec 23, 2026). That is the site itself, not an outside
+  // origin, and nothing fetches it.
+  { dir: "partner", links: new Set(["https://trial-finder.pages.dev"]), scripts: new Set(["https://trial-finder.pages.dev", "https://fernhollow-asthma-friends.pages.dev"]) },
 ];
 
 async function ourFiles(extension) {
