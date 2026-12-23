@@ -866,6 +866,27 @@ action, so the new topic links do not reach it.
   confirmation card", an unasked "Yes"). Instructions-only, and not worth a version and an eval
   run before the deadline.
 
+### B27. Dec 23, 2026: the judges' Stage 1 check, and the message-box mark
+
+- **What is new:** on Dec 17 the organizers posted on Devpost that Stage 1 (pass/fail) is
+  `node conformance/check_site.mjs <site>` from the challenge repository, and asked every
+  entrant to run it. It is newer than our Nov 17 copy of the repository, so it is not in
+  `vendor/`. Run from a clone of `main` at `4eff5fc` (Dec 23) in a scratch folder, on
+  Windows (its README says Windows is untested), with no key.
+- **Both live sites failed it, on one thing (P1 page.runs).** Every file check passed. The
+  page check looks for the runtime's box, `#ns-input`, which our multi-line box hides (the
+  runtime's own box is one line; task 10a). It found it hidden and could not type.
+- **The fix is the check's own mark:** `data-agent-check="input"` on our multi-line box,
+  on both sites, as its README asks for a page whose chat box is not the runtime's. A test
+  holds it. No runtime change.
+- **Local results with the fix:** Fernhollow passed 2 of 2. Trial Finder passed 2 of 6:
+  the other runs typed the message but saw no model request within its 15 seconds. In a
+  browser the fixed page sends the request at once, even when the message goes the instant
+  the box appears. Cause not found. Fernhollow uses the same code and runtime.
+- **Open:** whether the stall happens on the live site with the fix, and on Linux, where
+  the judges most likely run it. The no-key run is enough for a pass; a run with
+  `CONFORMANCE_OTARI_API_KEY` set is Scott's to make.
+
 ---
 
 ## C. Decisions waiting on Scott

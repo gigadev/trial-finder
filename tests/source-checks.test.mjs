@@ -68,6 +68,17 @@ test("there are site files to check", () => {
   assert.equal(SCRIPTS.some((file) => file.name.includes("/runtime/")), false);
 });
 
+test("both sites mark the message box a visitor uses for the challenge's Stage 1 check", () => {
+  // Our multi-line box hides the runtime's #ns-input. The judges' check (conformance/
+  // check_site.mjs) then found no box it could type in, and failed P1 (Dec 23, 2026).
+  // Only our box carries the mark, so the check cannot be pointed at the hidden one.
+  for (const name of ["site/site.js", "partner/site.js"]) {
+    const code = codeOnly(SCRIPTS.find((file) => file.name === name).text);
+    assert.equal(code.match(/data-agent-check/g)?.length, 1, `${name}: one mark`);
+    assert.match(code, /area\.setAttribute\("data-agent-check", "input"\)/, name);
+  }
+});
+
 test("D1: our scripts use no browser storage", () => {
   const banned = [/localStorage/, /sessionStorage/, /indexedDB/i, /document\.cookie/, /\bcookieStore\b/,
     /\bcaches\b/, /serviceWorker/, /\bopenDatabase\b/, /navigator\.storage/, /BroadcastChannel/];
