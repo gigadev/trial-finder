@@ -916,6 +916,19 @@ Scott accepted every pick below in chat ("Accept all").
 9. **No name on the About page; the "DevPost Team" column stays `-`** (B17, B23).
    Devpost shows the entrant.
 
+### B29. Dec 28, 2026: W5 reworded to match the code (B8, B24, B28 item 7)
+
+- **Why:** W5 said "a study id is accepted only if this session fetched it". The code
+  never did that: `get_trial` fetches any well-formed id, and that fetch is how a record
+  enters the page. What the code gates is the shortlist (only a study a search or fetch
+  on this page returned, `app.js` `updateShortlist`) and the notes (only after that
+  study's record was fetched).
+- **What changed:** the words only. W5 in `docs/AGENT_STANDARDS.md` (the rule and test
+  item 4), the W5 row in `docs/GUARDRAILS.md`, `.claude/rules/agents-and-actions.md`,
+  HANDOFF §7's `update_shortlist` row and HANDOFF §8 rule 2 now say what the code does. No code and no
+  test changed; the rule is not weaker than what was built and tested.
+- **Approved by Scott in chat on Dec 28 (B28 item 7).** Its own pull request, per B8.
+
 ---
 
 ## C. Decisions waiting on Scott
