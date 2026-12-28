@@ -883,9 +883,14 @@ action, so the new topic links do not reach it.
   the other runs typed the message but saw no model request within its 15 seconds. In a
   browser the fixed page sends the request at once, even when the message goes the instant
   the box appears. Cause not found. Fernhollow uses the same code and runtime.
-- **Open:** whether the stall happens on the live site with the fix, and on Linux, where
-  the judges most likely run it. The no-key run is enough for a pass; a run with
-  `CONFORMANCE_OTARI_API_KEY` set is Scott's to make.
+- **On the live sites with the fix (Dec 23, after merge): 6 of 6 PASS,** three runs each,
+  all on the first try, with no WARN. Every page step ran: three scripted turns, the
+  partner consent card (the check declines it), and the real request, skipped for want of
+  a key. The local misses did not appear live; they were likely the local server, not the
+  page. Not run on Linux.
+- **With a real key (Dec 28):** Scott ran the check on the live Trial Finder with
+  `CONFORMANCE_OTARI_API_KEY` set, from his own PowerShell window: PASS. A real model
+  accepted the page's request. Fernhollow was not run with a key.
 
 ---
 
