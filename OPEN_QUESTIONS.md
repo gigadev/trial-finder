@@ -888,9 +888,33 @@ action, so the new topic links do not reach it.
   partner consent card (the check declines it), and the real request, skipped for want of
   a key. The local misses did not appear live; they were likely the local server, not the
   page. Not run on Linux.
-- **With a real key (Dec 28):** Scott ran the check on the live Trial Finder with
-  `CONFORMANCE_OTARI_API_KEY` set, from his own PowerShell window: PASS. A real model
-  accepted the page's request. Fernhollow was not run with a key.
+- **With a real key (Dec 28):** Scott ran the check on both live sites with
+  `CONFORMANCE_OTARI_API_KEY` set, from his own PowerShell window: PASS on Trial Finder
+  and PASS on Fernhollow. A real model accepted each page's request.
+
+### B28. Dec 28, 2026: Scott's answers on the open decisions
+
+Scott accepted every pick below in chat ("Accept all").
+
+1. **Trademark check.** Scott searches "Trial Finder" and "Fernhollow Asthma Friends"
+   at the U.S. trademark office (tmsearch.uspto.gov) before the video. If both are
+   clear, the names stay. **Still open** until he has run it.
+2. **The Dec 17 FAQ on Devpost.** Scott reads it, since a bot check blocked the
+   builder, and notes anything that changes the submission. **Still open.**
+3. **Real sponsor and drug names in screenshots and video** (review finding 4): keep
+   them out of frame by the choice of search and frame; blur any that slip in.
+4. **Page CSP (C3, B19): confirmed.** Listed providers plus the visitor's own machine.
+5. **T8 for partner replies: accepted as an instruction-only rule.** No code of ours
+   sits in that path and the runtime is not edited. `GUARDRAILS.md` already lists it
+   under what code does not enforce.
+6. **Eval grades: the November grades stay as history.** The Dec 22 run (24/25) is the
+   one the submission cites.
+7. **`get_trial` and W5 (B24, C5): keep the behaviour; reword W5** to say the rule
+   covers the shortlist and the notes. This is Scott's written yes under B8. The
+   rewording is its own pull request, before Task 11.
+8. **"Sheet" stays** as the word for the doctor's sheet.
+9. **No name on the About page; the "DevPost Team" column stays `-`** (B17, B23).
+   Devpost shows the entrant.
 
 ---
 
@@ -900,6 +924,6 @@ action, so the new topic links do not reach it.
 | --- | --- | --- | --- | --- |
 | 1 | ~~Agents and tool count~~ **Answered Nov 18: two agents, five actions, chat forms off (B15)** | A3 | Two agents, five actions, chat forms off | Task 4 plan |
 | 2 | ~~What the partner's call to us shows~~ **Answered Nov 18: a plain link, no condition in the address (B18)** | A4 | A plain link | Task 7 plan |
-| 3 | ~~Page CSP against "any provider URL"~~ **Default taken Nov 18 (B19); Scott to confirm** | B5 | Listed providers plus the visitor's own machine | Task 8 |
+| 3 | ~~Page CSP against "any provider URL"~~ **Confirmed Dec 28 (B28)** | B5 | Listed providers plus the visitor's own machine | Task 8 |
 | 4 | `vendor/agentify-website/` as a development tool | B9 | Yes | Task 1 commit |
-| 5 | `get_trial` takes any well-formed study id; W5 says only ids this session fetched (review finding 1.3) | B24 | Keep it; reword W5 to cover the shortlist and notes, in its own pull request | Before submission |
+| 5 | ~~`get_trial` takes any well-formed study id; W5 says only ids this session fetched (review finding 1.3)~~ **Answered Dec 28: keep it, reword W5 in its own PR (B28)** | B24 | Keep it; reword W5 to cover the shortlist and notes, in its own pull request | Before submission |
