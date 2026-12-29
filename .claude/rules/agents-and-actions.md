@@ -17,7 +17,7 @@ Full list: `docs/AGENT_STANDARDS.md`. The ones that bite here:
 - **A rule that must hold is code in an action or `guard.js`, with a test.** Instructions are never the enforcement (W4).
 - **Never a verdict on eligibility.** Three states only, by the enum; the heading and disclaimer are fixed in code (W2).
 - **Never an action that contacts, sends, enrols, stores, or touches the model key. No `irreversible` effect** (W3).
-- **Order is gated in code:** notes only after that study was fetched; only ids fetched this session (W5).
+- **Order is gated in code:** notes only after that study was fetched; the shortlist only for studies a search or fetch on this page returned (W5).
 - **No agent has more than five tools.** Fold or delegate before adding one (C2).
 - **A specialist gets only its request.** The front agent passes the study id and the visitor's stated facts in it (C3).
 - **Descriptions choose the tool:** purpose, input with an example, output, edge cases, and what it is not for (T3).
