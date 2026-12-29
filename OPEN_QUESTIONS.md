@@ -929,6 +929,74 @@ Scott accepted every pick below in chat ("Accept all").
   test changed; the rule is not weaker than what was built and tested.
 - **Approved by Scott in chat on Dec 28 (B28 item 7).** Its own pull request, per B8.
 
+### B30. Dec 29, 2026, task 11: what the challenge's pages say now that HANDOFF does not
+
+The rules, the overview page and the office-hour FAQs opened normally in Chrome this time.
+Nobody has opened the submission form itself, which needs a sign-in.
+
+- **Two more things to submit** (overview page): the email on the Otari account, and a
+  sentence or two on a problem with Otari. Our default is Otari, so both apply. The email
+  goes in the form only, never in this public repository. The feedback text is drafted
+  from `eval/RESULTS.md`.
+- **"Not AI generated" (B7) is written down:** the overview page says the entrant must
+  explain the project, "not AI generated". The rules page has no such words, and the FAQs
+  allow a voice-over tool. Scott narrates himself, which meets all three.
+- **Stage 1 checks only the submitted address.** That is Trial Finder. The FAQ asks that
+  the description say what each partner site does; it does.
+- **The freeze stays, though the FAQ allows fixes after submitting.** What the judges see
+  should be what was tested. HANDOFF §13 step 8 already lets Scott decide on a fix.
+- **B28 item 2 stays open:** the FAQ is summarised in `docs/SUBMISSION.md` part 7, but
+  Scott said he would read it himself.
+
+### B31. Dec 29, 2026, task 11: the site list has near neighbours now
+
+- **HANDOFF §1's "None covers clinical trials" is no longer true.** The list went from 5
+  sites to 408. TrialBridge is close to ours; Still Open and Readout also use study
+  records. The FAQ says entries are grouped by use case and unlike ones earn extra points.
+- **What was done:** the description leads with what the neighbours' rows do not claim: a
+  note on each criterion beside the record's own words, "cannot tell" as an answer, no
+  contact with anyone, and the guardrail guide. It names no other entry.
+- **Their sites were not tried.** The comparison is from their rows on the list only.
+
+### B32. Dec 29, 2026, task 11: judges' keys and our page policy
+
+- **The FAQ says to accept any OpenAI-compatible endpoint,** since judges bring their own
+  keys: some Otari, others OpenAI or Anthropic. Our page policy allows Otari (US and EU),
+  OpenAI, Anthropic, Google, Groq, OpenRouter and the visitor's own computer (C3, B28).
+  Any other address is blocked by the browser.
+- **My pick: leave it, and say it in the description,** which it does. All three providers
+  the FAQ names work, and the Stage 1 check passes. Opening the policy to any address would
+  weaken a tested rule (D4) and change the site just before the deadline.
+- **Seen, not changed:** the challenge's current runtime has "Connect with Otari" and
+  "Connect with OpenRouter" buttons. Ours is the Nov 17 copy (B8) and does not, so judges
+  paste a key. The description says how.
+
+### B33. Dec 29, 2026, task 11: the demo search and the screenshots
+
+- **"Childhood asthma" in "Ohio", study NCT07512622.** More than 20 searches were tried. Most show
+  company or drug names in the first titles. This one found four studies with none, it fits
+  a caregiver's story, and it leads to Fernhollow. The data moves (B25): check on the day.
+- **The site list and the study's contact stay out of frame too,** not only sponsors and
+  drugs. A study's site is often its sponsor, and the contact is a real person.
+- **Five screenshots were taken by the builder,** in `docs/screenshots/`, with no key and a
+  new empty browser profile. Four more need Scott's key. They are not part of the site and
+  are not deployed.
+
+### B34. Dec 29, 2026, task 11: "ClinicalTrials.gov" is in some frames
+
+- The rules bar third-party trademarks in the video unless there is permission. The data's
+  terms ask everyone who shows the data to credit ClinicalTrials.gov (HANDOFF §10), and the
+  page does so on every view.
+- **My pick: keep the credit line in frame where it falls,** in plain text, never as a logo
+  and never in our name. Hiding the source would be worse. Whether the name is a registered
+  mark was not checked. To be sure, Scott can ask on the Devpost forum.
+
+### B35. Dec 29, 2026, task 11: when the work began
+
+- HANDOFF §13 says our own code was written from Nov 18. The git history's first commit is
+  from **Nov 17, 2026**, and it holds task 1's test and setup (B11). The description says
+  Nov 17. Both are inside the submission period, which opened on Nov 11.
+
 ---
 
 ## C. Decisions waiting on Scott
@@ -940,3 +1008,5 @@ Scott accepted every pick below in chat ("Accept all").
 | 3 | ~~Page CSP against "any provider URL"~~ **Confirmed Dec 28 (B28)** | B5 | Listed providers plus the visitor's own machine | Task 8 |
 | 4 | `vendor/agentify-website/` as a development tool | B9 | Yes | Task 1 commit |
 | 5 | ~~`get_trial` takes any well-formed study id; W5 says only ids this session fetched (review finding 1.3)~~ **Answered Dec 28: keep it, reword W5 in its own PR (B28)** | B24 | Keep it; reword W5 to cover the shortlist and notes, in its own pull request | Before submission |
+| 6 | The FAQ says to accept any OpenAI-compatible endpoint; our page policy allows a fixed list | B32 | Leave it, and say so in the description | Before submission |
+| 7 | "ClinicalTrials.gov" as a credit line in screenshots and the video | B34 | Keep the credit in plain text | Before recording |
