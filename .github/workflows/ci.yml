@@ -22,12 +22,12 @@ jobs:
       # The challenge's own checker: the network, the manifest, and that the generated
       # files (network JSON, bridge, discovery files) match the .hocon source.
       - name: Conformance check
-        run: node vendor/agentify-website/scripts/build_network.mjs site/trial_finder.hocon --manifest site/agent-manifest.json --check
+        run: node vendor/agentify-website/scripts/build_network.mjs site/trial_primer.hocon --manifest site/agent-manifest.json --check
       - name: Conformance check (partner site)
         run: node vendor/agentify-website/scripts/build_network.mjs partner/support_desk.hocon --manifest partner/agent-manifest.json --check
       # Both sites served locally, then the challenge's partner checker both ways and once
       # each as any caller. This checks the files themselves; the hosted sites
-      # (trial-finder.pages.dev, fernhollow-asthma-friends.pages.dev) are checked by hand.
+      # (trial-primer.pages.dev, fernhollow-asthma-friends.pages.dev) are checked by hand.
       - name: Serve both sites
         run: |
           node vendor/agentify-website/scripts/serve_site.mjs site --port 8080 --open-as localhost &
@@ -41,7 +41,7 @@ jobs:
       - name: Partner checks, both ways
         run: |
           node vendor/agentify-website/scripts/check_partner.mjs http://127.0.0.1:8091/support_desk --origin http://localhost:8080
-          node vendor/agentify-website/scripts/check_partner.mjs http://localhost:8080/trial_finder --origin http://127.0.0.1:8091
+          node vendor/agentify-website/scripts/check_partner.mjs http://localhost:8080/trial_primer --origin http://127.0.0.1:8091
           node vendor/agentify-website/scripts/check_partner.mjs http://127.0.0.1:8091/support_desk
-          node vendor/agentify-website/scripts/check_partner.mjs http://localhost:8080/trial_finder
+          node vendor/agentify-website/scripts/check_partner.mjs http://localhost:8080/trial_primer
       # The eval is run by hand with a real key and never runs here.

@@ -17,7 +17,7 @@ import {
   MAX_QUESTIONS,
   MAX_SHORTLIST,
   STANDARD_QUESTIONS,
-  TrialFinderPage,
+  TrialPrimerPage,
   WORDING,
   ageWords,
   statusWords,
@@ -71,7 +71,7 @@ function makePage() {
   };
   const document = StubDocument.fromHtml(HTML);
   const printed = [];
-  const page = new TrialFinderPage(document, { api, print: () => printed.push(true) });
+  const page = new TrialPrimerPage(document, { api, print: () => printed.push(true) });
   const node = (id) => document.getElementById(id);
   return { page, document, node, requests, control, printed };
 }

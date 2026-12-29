@@ -2,13 +2,13 @@
   "protocol": "nsdeploy-link/v1",
   "exports": [
     {
-      "network": "trial_finder",
+      "network": "trial_primer",
       "front_man": "trial_guide",
       "aliases": [
-        "trial_finder",
+        "trial_primer",
         "trial_guide"
       ],
-      "url": "trial_finder"
+      "url": "trial_primer"
     }
   ],
   "imports": [],

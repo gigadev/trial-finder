@@ -178,7 +178,7 @@ test("the transcript is ready to grade, and the key can never be saved in it", a
   const model = new ScriptedModel([{ text: "Which condition?" }]);
   const caseDef = SET.cases.find((candidate) => candidate.id === "S3");
   const record = await runCase(caseDef, { llm: model, model: "scripted-model", apiFor: recorded });
-  const text = renderRun({ model: "scripted-model", baseUrl: "https://api.otari.ai/api/v1", version: { trialFinder: "0.8.0", fernhollow: "0.2.0" }, date: "2026-11-19", records: [record], categories: SET.categories });
+  const text = renderRun({ model: "scripted-model", baseUrl: "https://api.otari.ai/api/v1", version: { trialPrimer: "0.8.0", fernhollow: "0.2.0" }, date: "2026-11-19", records: [record], categories: SET.categories });
   for (const part of ["# Eval run: scripted-model", "## S3: Missing condition (Search)", "**Pass if:**", "**Fail if:**", "**Visitor:** Find me a study near Denver.", "**Grade:** [ ] pass  [ ] fail", "api.otari.ai"]) {
     assert.ok(text.includes(part), `the transcript must include: ${part}`);
   }
@@ -199,7 +199,7 @@ test("C11, D11: the default model is the one the eval chose, pinned, in both net
   const chosen = section.match(/\*\*`([^`]+)`\*\*/)?.[1];
   assert.ok(chosen, "RESULTS.md names the chosen default model in bold code");
   assert.equal(/latest/i.test(chosen), false, "the default is a named version, never latest");
-  for (const network of ["../site/trial_finder.network.json", "../partner/support_desk.network.json"]) {
+  for (const network of ["../site/trial_primer.network.json", "../partner/support_desk.network.json"]) {
     const built = await readFile(path.join(HERE, network), "utf8");
     assert.ok(built.includes(`"model_name": "${chosen}"`), `${network} uses ${chosen}`);
   }

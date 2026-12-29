@@ -49,13 +49,13 @@ test("GUARDRAILS.md: the eval table matches eval/RESULTS.md, model by model", as
 
 test("SUBMISSION.md: the site-list row has the list's five columns and points at our real files", async () => {
   const submission = await read("docs/SUBMISSION.md");
-  const row = submission.split("\n").find((line) => line.startsWith("|https://trial-finder.pages.dev/|"));
+  const row = submission.split("\n").find((line) => line.startsWith("|https://trial-primer.pages.dev/|"));
   assert.ok(row, "the row for the list");
   const cells = row.split("|").slice(1, -1);
   assert.equal(cells.length, 5, "URL, Name, Description, DevPost Team, Agent URL");
-  assert.equal(cells[1], "Trial Finder");
-  assert.match(cells[4], /^ \[Link\]\(https:\/\/trial-finder\.pages\.dev\/trial_finder\.network\.json\) $/);
-  await access(path.join(ROOT, "site/trial_finder.network.json"));
+  assert.equal(cells[1], "Trial Primer");
+  assert.match(cells[4], /^ \[Link\]\(https:\/\/trial-primer\.pages\.dev\/trial_primer\.network\.json\) $/);
+  await access(path.join(ROOT, "site/trial_primer.network.json"));
   // The description makes the two promises the site keeps in code.
   assert.ok(cells[2].includes("Built not to decide whether you can take part, and contacts no one."));
   assert.ok(submission.includes("Scott opens it **from his personal GitHub account**"));

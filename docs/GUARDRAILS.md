@@ -1,16 +1,16 @@
 # Guardrails for an agentic website
 
-How Trial Finder keeps an AI agent in a visitor's browser inside the lines, and how to
+How Trial Primer keeps an AI agent in a visitor's browser inside the lines, and how to
 reuse the pattern on your own site. Short on purpose. The full rule list is
 `docs/AGENT_STANDARDS.md`; every decision and its reason is in `OPEN_QUESTIONS.md`.
 
-Trial Finder is a static site for the Open Agentic Web Challenge. An AI agent, running
+Trial Primer is a static site for the Open Agentic Web Challenge. An AI agent, running
 in the visitor's browser on the visitor's own model key, searches public clinical study
 records, explains who each study is for in plain words, and prepares a sheet of
 questions for the visitor's doctor. It never contacts anyone, and it is built not to decide
 whether someone can take part: the notes on the page are checked for that in code, and the
 chat is asked not to by its instructions. Its partner, Fernhollow Asthma Friends, is an invented support
-group whose own agent can ask Trial Finder's, and be asked by it.
+group whose own agent can ask Trial Primer's, and be asked by it.
 
 ## The pattern: instructions ask, code decides
 
@@ -29,7 +29,7 @@ rule that must always hold is enforced **inside the site action**, in plain code
 test. The instructions still ask for the same thing, so the model rarely hits the wall;
 the code is the wall.
 
-In Trial Finder:
+In Trial Primer:
 
 - **Actions are thin.** Each one checks its input, then calls the same page method the
   page's own buttons call. The site works without AI, and the AI cannot do anything the

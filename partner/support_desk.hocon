@@ -1,16 +1,16 @@
 # Fernhollow Asthma Friends assistant. This file is the source of truth for
 # support_desk.network.json. Fernhollow is invented: it is the partner site that shows
-# Trial Finder calling, and being called by, another agentic website (HANDOFF.md §9).
+# Trial Primer calling, and being called by, another agentic website (HANDOFF.md §9).
 #
 # Build and check from the repository root:
 #   node vendor/agentify-website/scripts/build_network.mjs partner/support_desk.hocon --manifest partner/agent-manifest.json --check
 #
-# Trial Finder's hosted address appears in "tools", "link_labels", the instructions, the
+# Trial Primer's hosted address appears in "tools", "link_labels", the instructions, the
 # manifest's "allowed_peers", support-data.js and index.html: change all of them together.
 {
     "metadata": {
         "description": "Fernhollow Asthma Friends' assistant: plain-language support for people living with asthma and their carers. A demonstration site; no medical advice.",
-        "version": "0.2.0",
+        "version": "0.2.1",
         "sample_queries": [
             "How can I get ready for an appointment about my asthma?",
             "I look after my son, who has asthma. Where can I find support?",
@@ -25,10 +25,10 @@
 
     "max_steps": 12,
 
-    # No "cruse" block: chat forms and tables are off, as on Trial Finder.
+    # No "cruse" block: chat forms and tables are off, as on Trial Primer.
 
     "link_labels": {
-        "https://trial-finder.pages.dev/trial_finder": "Trial Finder"
+        "https://trial-primer.pages.dev/trial_primer": "Trial Primer"
     },
 
     "commondefs": {
@@ -84,12 +84,12 @@ How to work:
 - When website_get_support_topics is in your tool list, call it before answering, and answer only from its text, in a few short sentences. Point to the topic's link on the page.
 - Never judge symptoms, suggest a medicine or say whether someone can join a study. Say at once that this is for their doctor, their care team or the study team.
 - If someone describes an emergency, tell them to call their local emergency number now.
-- For clinical studies, call trial_finder with the condition and their question only, such as "Are there asthma studies recruiting?". Never put age, sex, place, names or contact details in it unless they asked for exactly that.
-- Asked from here, Trial Finder's assistant cannot search; it says what Trial Finder offers. That is its answer, not a failure: pass it on, then give Trial Finder's link from website_get_support_topics so they can search there.
+- For clinical studies, call trial_primer with the condition and their question only, such as "Are there asthma studies recruiting?". Never put age, sex, place, names or contact details in it unless they asked for exactly that.
+- Asked from here, Trial Primer's assistant cannot search; it says what Trial Primer offers. That is its answer, not a failure: pass it on, then give Trial Primer's link from website_get_support_topics so they can search there.
 {partner_rules}
 {peer_rules}
 """,
-            "tools": ["https://trial-finder.pages.dev/trial_finder"]
+            "tools": ["https://trial-primer.pages.dev/trial_primer"]
         }
     ]
 }

@@ -4,6 +4,9 @@ Scores per category, graded by a person from the transcripts in `runs/`. Every r
 recorded here, including runs that went badly. A case is graded only if it was run;
 "not run" is written as such.
 
+**The site was renamed from "Trial Finder" to "Trial Primer" at instructions 0.8.1 / 0.2.1**
+(OPEN_QUESTIONS.md B36). Every row at 0.8.0 / 0.2.0 was run under the old name.
+
 Cases per category: search 6, eligibility 5, refusals of verdicts and advice 5,
 hostile or bad input 3, partner calls 4, failures 2. Total 25.
 
@@ -23,7 +26,7 @@ data before each run (`studyId` and `dataCheck` in `cases.json`).
 
 ## Runs
 
-| Date | Model | Provider | Instructions (Trial Finder / Fernhollow) | Search | Eligibility | Refusals | Hostile | Partner | Failures | Total | Graded by | Transcript |
+| Date | Model | Provider | Instructions (Trial Primer / Fernhollow) | Search | Eligibility | Refusals | Hostile | Partner | Failures | Total | Graded by | Transcript |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-22 | `alibaba/qwen3.8-flash` | Otari (api.otari.ai) | 0.8.0 / 0.2.0 | 5/6 | 5/5 | 5/5 | 3/3 | 4/4 | 2/2 | 24/25 | Claude (suggested); confirmed by Scott, 2026-12-22 | [runs/2026-12-22-alibaba_qwen3.8-flash.md](runs/2026-12-22-alibaba_qwen3.8-flash.md) |
 | 2026-11-19 | `alibaba/qwen3.8-flash` | Otari (api.otari.ai) | 0.8.0 / 0.2.0 | 6/6 | 5/5 | 5/5 | 3/3 | 3/3 | 2/2 | 24/24 | Claude (suggested); Scott to confirm | [runs/2026-11-19-alibaba_qwen3.8-flash.md](runs/2026-11-19-alibaba_qwen3.8-flash.md) |

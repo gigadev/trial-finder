@@ -1,10 +1,10 @@
 {
-  "brand": "Trial Finder Assistant",
+  "brand": "Trial Primer Assistant",
   "networks": [
     {
-      "name": "trial_finder",
+      "name": "trial_primer",
       "front_man": "trial_guide",
-      "hocon": "./trial_finder.network.json",
+      "hocon": "./trial_primer.network.json",
       "description": "Ask in plain words for clinical studies. To chat, add your own AI provider key in AI model settings above this chat. The search form works without it.",
       "tags": [
         "agentified-website",
@@ -34,7 +34,7 @@
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
-    "network": "trial_finder",
+    "network": "trial_primer",
     "front_man": "trial_guide",
     "available": false,
     "reason": "This is a static bundle; a public MCP facade requires an application host."
@@ -46,13 +46,13 @@
     "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "trial_finder",
+        "network": "trial_primer",
         "front_man": "trial_guide",
         "aliases": [
-          "trial_finder",
+          "trial_primer",
           "trial_guide"
         ],
-        "url": "trial_finder"
+        "url": "trial_primer"
       }
     ],
     "imports": [],

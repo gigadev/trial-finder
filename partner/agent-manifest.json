@@ -25,7 +25,7 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://trial-finder.pages.dev"
+    "https://trial-primer.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",

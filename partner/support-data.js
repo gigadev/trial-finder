@@ -1,6 +1,6 @@
 // Fernhollow Asthma Friends: the page's content and its page object.
 //
-// Fernhollow Asthma Friends is invented. It is the partner site that shows Trial Finder
+// Fernhollow Asthma Friends is invented. It is the partner site that shows Trial Primer
 // calling, and being called by, another agentic website (HANDOFF.md §9). Its content is
 // general support for daily life, with no medical advice and no real organisation named.
 //
@@ -8,8 +8,8 @@
 // assistant reads exactly what the page shows (the skill's site_actions.md, "Expose
 // page-only facts"). Nothing is stored and nothing is logged.
 
-/** Where Trial Finder lives. */
-export const TRIAL_FINDER_URL = "https://trial-finder.pages.dev/";
+/** Where Trial Primer lives. */
+export const TRIAL_PRIMER_URL = "https://trial-primer.pages.dev/";
 
 /** Where this site lives. Topic links are full addresses on it: given only "#appointments",
  * the model wrote a bare "(#studies)", or made up a page such as "/support_desk#appointments"
@@ -50,7 +50,7 @@ export const TOPICS = Object.freeze([
     paragraphs: [
       "A clinical study tests a treatment or a way of caring for people, with volunteers. Taking part is always your choice, and you can say no or leave later.",
       "Good questions for the study team include: what taking part involves and for how long, the possible risks and benefits, what it costs you, and whether you keep seeing your own doctor.",
-      "Trial Finder, another website, can help you look for studies in public records and prepare questions for your doctor. Only the study team can say whether you can take part.",
+      "Trial Primer, another website, can help you look for studies in public records and prepare questions for your doctor. Only the study team can say whether you can take part.",
     ],
   },
   {
@@ -66,7 +66,7 @@ export const TOPICS = Object.freeze([
 export const SITE = Object.freeze({
   name: "Fernhollow Asthma Friends",
   demonstration: true,
-  trialFinder: { name: "Trial Finder", link: TRIAL_FINDER_URL },
+  trialPrimer: { name: "Trial Primer", link: TRIAL_PRIMER_URL },
 });
 
 /** The page: draws the topics and gives the assistant the same content. */
@@ -83,7 +83,7 @@ export class SupportPage {
       site: SITE.name,
       demonstration: SITE.demonstration,
       topics: topics.map((topic) => ({ id: topic.id, title: topic.title, link: `${FERNHOLLOW_URL}#${topic.id}`, text: topic.paragraphs.join(" ") })),
-      partners: [SITE.trialFinder],
+      partners: [SITE.trialPrimer],
     });
   }
 

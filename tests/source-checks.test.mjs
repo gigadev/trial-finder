@@ -25,14 +25,14 @@ const NOT_OURS = new Set(["runtime", "bridge", ".well-known"]);
 /**
  * Both sites, each with its own allow-lists. links: the only outside origins its pages
  * may link to; nothing may be loaded from any. scripts: the only outside origins its
- * scripts may name. Fernhollow's only outside origin is Trial Finder.
+ * scripts may name. Fernhollow's only outside origin is Trial Primer.
  */
 const SITES = [
   { dir: "site", links: new Set(["https://clinicaltrials.gov"]), scripts: new Set(["https://clinicaltrials.gov"]) },
   // Fernhollow's scripts also name its own hosted address: the read action gives topic
   // links as full addresses on it (Dec 23, 2026). That is the site itself, not an outside
   // origin, and nothing fetches it.
-  { dir: "partner", links: new Set(["https://trial-finder.pages.dev"]), scripts: new Set(["https://trial-finder.pages.dev", "https://fernhollow-asthma-friends.pages.dev"]) },
+  { dir: "partner", links: new Set(["https://trial-primer.pages.dev"]), scripts: new Set(["https://trial-primer.pages.dev", "https://fernhollow-asthma-friends.pages.dev"]) },
 ];
 
 async function ourFiles(extension) {

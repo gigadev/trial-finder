@@ -997,6 +997,30 @@ Nobody has opened the submission form itself, which needs a sign-in.
   from **Nov 17, 2026**, and it holds task 1's test and setup (B11). The description says
   Nov 17. Both are inside the submission period, which opened on Nov 11.
 
+### B36. Dec 29, 2026: the site is renamed from "Trial Finder" to "Trial Primer"
+
+- **Why:** Scott's trademark search found no live federal mark for "Trial Finder", but an
+  ordinary web search found `trialfinder.io`, a site of the same name that searches
+  ClinicalTrials.gov for patients. Its domain was registered on Mar 6, 2026, and the Internet
+  Archive has a copy of the working site from Apr 10, 2026, seven months before our first
+  commit. Its headline is "Find trials you actually qualify for", the claim ours is built not
+  to make. This settles HANDOFF §16 q1 and items a and b of the list after it.
+- **The new name:** a primer is a short, plain introduction. Scott searched
+  tmsearch.uspto.gov (no results) and the web, where "clinical trial primer" is a common
+  phrase for a guide and no product or site of that name turned up. It is descriptive, so it
+  is hard to own. That is accepted. None of this is a legal opinion.
+- **"Fernhollow Asthma Friends" stays.** One live federal mark, FERNHOLLOW (registration
+  8541626), covers kitchenware only. Use the full name in the video, never "Fernhollow" alone.
+- **What changed:** the name, the address and the network's name, everywhere live, with the
+  instructions at 0.8.1 and Fernhollow's at 0.2.1. Nothing else in the instructions changed.
+- **What did not:** the GitHub repository's address (renaming it could disturb the hosting),
+  and records of the past: older entries here, the task 10 review, eval transcripts and
+  use-test reports. The old Cloudflare project still deploys `site/`; Scott can delete it
+  after the new address is checked, and before submitting.
+- **Another neighbour (adds to B31):** `github.com/Driedsandwich/trial-questions`, created
+  Nov 9, 2026, turns ClinicalTrials.gov criteria into questions for a doctor. It was not on
+  the challenge's list of 413 sites. Our description does not claim to be the only one.
+
 ---
 
 ## C. Decisions waiting on Scott

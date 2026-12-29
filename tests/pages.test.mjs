@@ -98,7 +98,7 @@ test("D6: the AI page names every place anything is sent, and says nothing goes 
 test("D2: the AI page says exactly where the runtime keeps the key, and how to remove it", () => {
   const text = readable(TEXT["ai.html"]);
   for (const line of [
-    "Trial Finder's own code never reads your key.",
+    "Trial Primer's own code never reads your key.",
     "in this site's local storage",
     "in this tab's session storage",
     "a cookie for 180 days",

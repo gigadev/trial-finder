@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>How the AI works here: Trial Finder</title>
-  <meta name="description" content="What the Trial Finder assistant sends, where it goes, what the code checks, and what it cannot check.">
+  <title>How the AI works here: Trial Primer</title>
+  <meta name="description" content="What the Trial Primer assistant sends, where it goes, what the code checks, and what it cannot check.">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
   <p class="emergency">If this is an emergency, call your local emergency number.</p>
 
   <header class="site-header">
-    <p class="site-name"><a href="./index.html">Trial Finder</a></p>
+    <p class="site-name"><a href="./index.html">Trial Primer</a></p>
     <p class="site-tagline">Find clinical studies, read who they are for, and prepare questions for your doctor.</p>
   </header>
 
@@ -55,7 +55,7 @@
           <tr>
             <td>The assistant's instructions and the list of things it can do</td>
             <td>The same AI provider</td>
-            <td>With each message. They are public anyway: <a href="./trial_finder.network.json">read them</a>.</td>
+            <td>With each message. They are public anyway: <a href="./trial_primer.network.json">read them</a>.</td>
           </tr>
           <tr>
             <td>Anything at all</td>
@@ -77,7 +77,7 @@
       <p>A study's contact details are shown on the page as the record lists them. They are not sent to the AI provider, and they are never used for anything else.</p>
 
       <h2>Your key</h2>
-      <p>The assistant's settings panel belongs to the challenge's open browser runtime. Trial Finder's own code never reads your key. The runtime keeps it in this browser only:</p>
+      <p>The assistant's settings panel belongs to the challenge's open browser runtime. Trial Primer's own code never reads your key. The runtime keeps it in this browser only:</p>
       <ul>
         <li>Saved setups, key included, in this site's local storage, until you delete them.</li>
         <li>The setup in use, also in this tab's session storage, until the tab is closed.</li>
@@ -90,14 +90,14 @@
 
       <h2>The assistant's two helpers</h2>
       <ul>
-        <li><strong>The Trial Finder assistant</strong> talks with you. It can search, open a study's details, change your shortlist, and make your sheet for the doctor.</li>
+        <li><strong>The Trial Primer assistant</strong> talks with you. It can search, open a study's details, change your shortlist, and make your sheet for the doctor.</li>
         <li><strong>The study explainer</strong> reads one study's rules about who can take part, compares them with what you told the assistant, and puts notes on the page. It sees only the study's id and the facts the assistant passes on, never your whole chat.</li>
       </ul>
       <p>Neither can contact a study, send a message, sign you up, book anything, store anything about you, or read your key. There is no button or tool for any of those to press.</p>
 
       <h2>Asking another site, and being asked</h2>
       <p>The assistant can ask Fernhollow Asthma Friends, an invented support group made for this demonstration, about support for daily life. Before it does, a card shows the site's name and the start of the question, and nothing happens until you choose. "Always allow" skips the card for that site until you reload the page.</p>
-      <p>Other sites' assistants can ask Trial Finder too. When they do, Trial Finder's assistant runs in their visitor's browser without this page's tools. It can say what Trial Finder offers and where to find it, but it cannot search for them.</p>
+      <p>Other sites' assistants can ask Trial Primer too. When they do, Trial Primer's assistant runs in their visitor's browser without this page's tools. It can say what Trial Primer offers and where to find it, but it cannot search for them.</p>
 
       <h2>What the code checks</h2>
       <p>Some rules must always hold, so they are checked by the page's own code, whatever the AI writes:</p>
@@ -126,7 +126,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Trial Finder is not affiliated with or endorsed by the U.S. National Institutes of Health, the National Library of Medicine or ClinicalTrials.gov. A study being listed there does not mean the U.S. government has reviewed or approved it.</p>
+    <p>Trial Primer is not affiliated with or endorsed by the U.S. National Institutes of Health, the National Library of Medicine or ClinicalTrials.gov. A study being listed there does not mean the U.S. government has reviewed or approved it.</p>
     <p>This site has no accounts and no server. It stores nothing about you.</p>
   </footer>
 </body>
