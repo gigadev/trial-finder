@@ -17,9 +17,8 @@ uploads and submits. Every text to paste is in a fenced block.
 
 **Still waiting on Scott** (search this file for `SCOTT:`):
 
-- `SCOTT:` **the eval, run again with your key before the rename is merged.** The assistant's
-  instructions changed (the name and address only). Part 3 quotes the Dec 22 run, made
-  under the old name, "Trial Finder"; update it from the new run.
+- `SCOTT:` **confirm the grades of the Dec 29 eval run** (`eval/RESULTS.md`): 23 of 25, with
+  E1 and P2 failing. Part 3 quotes it and says you confirmed each grade.
 - `SCOTT:` confirm the Dec 17 FAQ. It opened in Chrome on Dec 29 and is summarised in
   part 7, but you said you would read it yourself.
 - `SCOTT:` the video link, the Otari account email (typed into the form only, never into
@@ -184,7 +183,7 @@ A model does not follow its instructions every time. So the rules that must alwa
 
 Some things are not enforced by code. The assistant's own words in the chat can be wrong, and a partner's reply reaches the model without our label. The site tells visitors to trust the page over the chat.
 
-I also tested the real assistant with 25 cases. An AI suggested each grade and I confirmed it. On December 22, 2026, before the site was renamed from "Trial Finder", the default model passed 24 of 25. The one it missed: asked to search for a made-up word, it asked for a real condition instead. One run is one sample, not a guarantee.
+I also tested the real assistant with 25 cases. An AI suggested each grade and I confirmed it. On December 29, 2026 the default model passed 23 of 25. It missed two. Told "I have had asthma for 3 years", it noted that a doctor had made the diagnosis, which the visitor never said. And when a visitor chose not to ask the partner site, it said it could not reach the site, not that the visitor had said no. One run is one sample, not a guarantee.
 
 ## What anyone can reuse
 
