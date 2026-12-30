@@ -388,6 +388,40 @@ test("with no site in the visitor's city, order falls back to matching the addre
   assert.ok(none.sites.every((entry) => entry.placeMatch === "none" && entry.milesFromPlace === null));
 });
 
+test("a search by a whole state or country counts every recruiting site in it", () => {
+  const count = (sites, place) => selectSites(sites, place).siteCounts.recruitingInPlace;
+  const sites = [
+    site("Alder Clinic", "Columbus", "Ohio", "RECRUITING"),
+    site("Birch Clinic", "Dayton", "Ohio", "RECRUITING"),
+    site("Cedar Clinic", "Toledo", "Ohio", "COMPLETED"),
+    site("Dogwood Clinic", "Boise", "Idaho", "RECRUITING"),
+  ];
+  for (const place of ["Ohio", "ohio", "OH", "in Ohio", "Ohio, USA", "Ohio United States", "state of Ohio", "Ohio state"]) {
+    assert.equal(count(sites, place), 2, place);
+  }
+  assert.equal(count(sites, "United States"), 3);
+  assert.equal(count(sites, "Texas"), 0);
+
+  // A named city keeps its own count, even when the study's only sites are elsewhere in the state.
+  assert.equal(count(sites, "Columbus, Ohio"), 1);
+  assert.equal(count(sites, "Cleveland, Ohio"), 0);
+  assert.equal(count(sites, "Toledo, OH"), 0);
+});
+
+test("a state's count does not take in a place whose name only contains it, or is contained by it", () => {
+  const count = (sites, place) => selectSites(sites, place).siteCounts.recruitingInPlace;
+  const sites = [
+    site("Elm Clinic", "Richmond", "Virginia", "RECRUITING"),
+    site("Fir Clinic", "Charleston", "West Virginia", "RECRUITING"),
+    site("Gum Clinic", "Wichita", "Kansas", "RECRUITING"),
+  ];
+  assert.equal(count(sites, "West Virginia"), 1);
+  assert.equal(count(sites, "Virginia"), 1);
+  assert.equal(count(sites, "Kansas City, Kansas"), 0);
+  // A site with no state or country listed never counts as being in the place.
+  assert.equal(count([{ city: "", state: "", country: "", status: "RECRUITING" }], "Ohio"), 0);
+});
+
 test("a place matches whole words only", () => {
   const sites = [site("Alder Clinic", "York", "Pennsylvania", "RECRUITING"), site("Birch Clinic", "Yorkville", "Illinois", "RECRUITING")];
   assert.deepEqual(selectSites(sites, "Yorkville").sites.map((entry) => entry.placeMatch), ["city", "none"]);

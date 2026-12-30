@@ -363,19 +363,21 @@ When you are done, choose "Delete setup" in the advanced settings and close the 
 
 ## 6. Before, during and after submitting
 
-**Before.** The first four passed on Dec 29, 2026 at the old address, trial-finder.pages.dev.
-**They must be run again at the new address once the rename is live:**
+**Before.** The first four passed at the new address on Dec 30, 2026 (UTC), after the rename
+went live, with instructions 0.8.2. So did the use test, 27 of 27
+(`e2e/runs/2026-12-30-02-24/report.md`). Run them again if anything is merged before you
+submit:
 
-- [ ] The judges' Stage 1 check, without a key, on both sites. From a fresh copy of the challenge's repository:
+- [x] The judges' Stage 1 check, without a key, on both sites. From a fresh copy of the challenge's repository:
 
   ```powershell
   node conformance/check_site.mjs https://trial-primer.pages.dev/
   ```
 
-- [ ] `check_partner.mjs`, all four ways, on the live sites: four OK. Each gives one known
+- [x] `check_partner.mjs`, all four ways, on the live sites: four OK. Each gives one known
       warning, that the bridge page's address redirects and the runtime follows it (B19).
-- [ ] `agent-manifest.json` is served from the submitted address, readable by any site.
-- [ ] The live network file is the same as `main`.
+- [x] `agent-manifest.json` is served from the submitted address, readable by any site.
+- [x] The live network file is the same as `main`.
 - [ ] `SCOTT:` the Stage 1 check with your key, once more (last run Dec 28, PASS on both).
 - [x] `SCOTT:` the trademark search (tmsearch.uspto.gov, live federal marks only, not a legal
       opinion). "Trial Primer": no results. "Fernhollow": one, registration 8541626, for
