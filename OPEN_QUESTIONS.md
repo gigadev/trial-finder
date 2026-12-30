@@ -1065,6 +1065,7 @@ Nobody has opened the submission form itself, which needs a sign-in.
 - **Left as it was:** the separate list of sites that are not recruiting still covers the
   visitor's city only. For a state it stays empty.
 - The instructions did not change, so their version stays at 0.8.2.
+- **Live since Dec 30 (UTC).** All live checks passed again after the merge.
 
 ---
 

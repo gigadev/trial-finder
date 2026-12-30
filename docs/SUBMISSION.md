@@ -363,9 +363,9 @@ When you are done, choose "Delete setup" in the advanced settings and close the 
 
 ## 6. Before, during and after submitting
 
-**Before.** The first four passed at the new address on Dec 30, 2026 (UTC), after the rename
+**Before.** The first four passed again on Dec 30, 2026 (UTC), after the state count fix (B38)
 went live, with instructions 0.8.2. So did the use test, 27 of 27
-(`e2e/runs/2026-12-30-02-24/report.md`). Run them again if anything is merged before you
+(`e2e/runs/2026-12-30-04-53/report.md`). Run them again if anything is merged before you
 submit:
 
 - [x] The judges' Stage 1 check, without a key, on both sites. From a fresh copy of the challenge's repository:
