@@ -1021,6 +1021,13 @@ Nobody has opened the submission form itself, which needs a sign-in.
   Nov 9, 2026, turns ClinicalTrials.gov criteria into questions for a doctor. It was not on
   the challenge's list of 413 sites. Our description does not claim to be the only one.
 
+- **Missed when choosing the name, found on Dec 30 (UTC):** the challenge's own list has
+  **Endpoint Primer** (`endpoint-primer.pages.dev`, by maxs2023), which explains the
+  statistics words in trial results. It is a different name and a different job, but the topic
+  and the word "Primer" are shared, and Trial Primer's row will sit in the same list. Scott to
+  decide whether that is acceptable. Recommendation: keep the name.
+- **Live checks at the new address, Dec 30 (UTC):** all passed (`docs/SUBMISSION.md` part 6).
+
 ### B37. Dec 29, 2026: two eval fails fixed in the instructions (0.8.2)
 
 - **The run at 0.8.1 scored 23/25,** grades confirmed by Scott. E1: the assistant wrote down
