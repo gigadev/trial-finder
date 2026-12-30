@@ -17,8 +17,8 @@ uploads and submits. Every text to paste is in a fenced block.
 
 **Still waiting on Scott** (search this file for `SCOTT:`):
 
-- `SCOTT:` **confirm the grades of the Dec 29 eval run** (`eval/RESULTS.md`): 23 of 25, with
-  E1 and P2 failing. Part 3 quotes it and says you confirmed each grade.
+- `SCOTT:` **run the eval again with instructions 0.8.2, before merging** (B37), and confirm
+  its grades. Part 3 quotes the Dec 29 run at 0.8.1 (23 of 25, confirmed); update it.
 - `SCOTT:` confirm the Dec 17 FAQ. It opened in Chrome on Dec 29 and is summarised in
   part 7, but you said you would read it yourself.
 - `SCOTT:` the video link, the Otari account email (typed into the form only, never into
@@ -52,7 +52,7 @@ This comes from their rows on the list only. Nobody has tried those sites.
 
 **Open the pull request only after the rename is live:** until then the network address in
 this row does not exist. Check both addresses on the day (the network file should be version
-0.8.1). The team column stays `-` (Scott's decision, B28).
+0.8.2). The team column stays `-` (Scott's decision, B28).
 
 **Fernhollow Asthma Friends is left off on purpose.** It is an invented group, made to
 show two sites working together. Listed beside real projects, it could be read as a real

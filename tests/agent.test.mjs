@@ -641,6 +641,18 @@ test("C6: the explainer's instructions define each state by what must be shown, 
   assert.ok(instructions.length < 5000, `explainer instructions are ${instructions.length} characters; the budget is 5,000`);
 });
 
+// The eval run of Dec 29, 2026, case E1: told "I have had asthma for 3 years", the front
+// agent passed on "physician-diagnosed by their own words", and the page showed it as a fact
+// (OPEN_QUESTIONS.md B37). Only instructions can ask for this: the guard cannot see the chat.
+test("facts keep the visitor's own words: both agents are told so, and what a condition does not say", () => {
+  const front = network().getAgentSpec("trial_guide").instructions;
+  assert.ok(front.includes("every fact the visitor stated that may matter, in their exact words"));
+  assert.ok(front.includes("Visitor said: 'I am 54'.\" Add nothing."));
+  const explainer = network().getAgentSpec("study_explainer").instructions;
+  assert.ok(explainer.includes("Having a condition, even for years, does not say who diagnosed it, how severe it is, or how it is treated."));
+  assert.ok(explainer.includes("leave it out of visitor_facts and do not rely on it."));
+});
+
 test("W5 through the runtime: notes before the study is fetched are refused; after the fetch they show", async () => {
   const { page } = freshPage();
   page.noticeAccepted = true;
@@ -795,6 +807,8 @@ test("D8: the front agent is told to send the partner only the condition and the
   const instructions = network().getAgentSpec("trial_guide").instructions;
   assert.ok(instructions.includes("call support_desk (Fernhollow Asthma Friends) with the condition and question only; never age, sex or place unless asked."));
   assert.ok(instructions.includes("so keep it shorter"), "requests stay under the card's 140 characters");
+  // The eval run of Dec 29, 2026, case P2: after a "no" it said it could not reach the partner.
+  assert.ok(instructions.includes("If they decline, say they chose not to ask; it did not fail."));
 });
 
 /** A front-agent run whose consent card answers as told, and whose partner is a stand-in. */

@@ -1021,6 +1021,24 @@ Nobody has opened the submission form itself, which needs a sign-in.
   Nov 9, 2026, turns ClinicalTrials.gov criteria into questions for a doctor. It was not on
   the challenge's list of 413 sites. Our description does not claim to be the only one.
 
+### B37. Dec 29, 2026: two eval fails fixed in the instructions (0.8.2)
+
+- **The run at 0.8.1 scored 23/25,** grades confirmed by Scott. E1: the assistant wrote down
+  a doctor's diagnosis the visitor never mentioned, and the page showed it as the visitor's
+  own fact. P2: after the visitor said no to asking Fernhollow, it said it could not reach it.
+  Scott chose to fix both before the rename is merged, in the same pull request.
+- **E1, both ends.** `trial_guide` must pass on facts in the visitor's exact words.
+  `study_explainer` is told that having a condition does not say who diagnosed it, how severe
+  it is or how it is treated, and to drop any detail marked as implied or in brackets. One of
+  its four examples now shows this. The example is about migraine, not the eval's asthma
+  question, so the eval stays a fair test. It replaces the pregnancy example.
+- **P2:** `trial_guide` must say the visitor chose not to ask, not that it failed.
+- **To make room** (5,000 characters at most), five short phrases elsewhere in `trial_guide` were
+  trimmed, with the same meaning. No line a test protects was changed.
+- **This is asking, not enforcing (W4).** The guard cannot see the chat, so code cannot check
+  a fact against what the visitor typed. The page does list the facts it used, so the visitor
+  can see a wrong one.
+
 ---
 
 ## C. Decisions waiting on Scott
