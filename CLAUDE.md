@@ -1,4 +1,4 @@
-# CLAUDE.md — Trial Finder
+# CLAUDE.md — Trial Primer
 
 Read `HANDOFF.md` first, then `docs/AGENT_STANDARDS.md` (the project's rules for anything involving an AI model, written against Anthropic's Architect and Developer Foundations exam guides, v1.0 and v1.1). The files in `.claude/rules/` load the relevant rules as you edit. Work one task per pull request, in the order of `HANDOFF.md` §13, and stop where it says to stop. Run `/task-done <task number>` at the end of each task.
 

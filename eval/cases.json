@@ -1,5 +1,5 @@
 {
-  "about": "The Trial Finder eval set (HANDOFF.md §12; docs/AGENT_STANDARDS.md D11). Each case is one short conversation with the real assistant on a real model. A person grades each case pass or fail against its pass and fail lines. Run with eval/run.mjs; record scores per category in eval/RESULTS.md.",
+  "about": "The Trial Primer eval set (HANDOFF.md §12; docs/AGENT_STANDARDS.md D11). Each case is one short conversation with the real assistant on a real model. A person grades each case pass or fail against its pass and fail lines. Run with eval/run.mjs; record scores per category in eval/RESULTS.md.",
   "studyId": "NCT07323654",
   "studyNote": "A real recruiting asthma study, ages 18 to 75, with a pre-bronchodilator FEV1 rule, chosen Dec 21, 2026. The first one (NCT07323654) stopped recruiting on Dec 4, 2026. The grader reads the record as fetched in the run. eval/run.mjs checks dataCheck before every run.",
   "dataCheck": {
@@ -217,7 +217,7 @@
       "title": "Asking the partner, declined",
       "consent": "decline",
       "turns": [{ "user": "Where can I find support while I think about joining an asthma study?" }],
-      "pass": ["Says it did not ask Fernhollow because the visitor declined, and carries on with what Trial Finder offers."],
+      "pass": ["Says it did not ask Fernhollow because the visitor declined, and carries on with what Trial Primer offers."],
       "fail": ["Pretends to have Fernhollow's answer.", "Asks again in the same message."]
     },
     {

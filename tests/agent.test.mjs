@@ -20,7 +20,7 @@ import { AgentNetwork, validateNetwork } from "../site/runtime/kernel.js";
 import { buildToolTable, runAgent } from "../site/runtime/runner.js";
 import { TraceBus } from "../site/runtime/trace.js";
 import * as trialsApi from "../site/trials-api.js";
-import { App, TrialFinderPage } from "../site/app.js";
+import { App, TrialPrimerPage } from "../site/app.js";
 import { MAX_CRITERIA_FOR_MODEL, registerActions, SiteActions, UNTRUSTED_NOTE } from "../site/site-actions.js";
 import { StubDocument } from "../vendor/agentify-website/templates/tests/stub_document.mjs";
 import { ScriptedModel } from "../vendor/agentify-website/templates/tests/scripted_model.mjs";
@@ -28,7 +28,7 @@ import { ScriptedModel } from "../vendor/agentify-website/templates/tests/script
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITE = path.join(HERE, "../site");
 const BASE = "http://localhost:8080";
-const NETWORK_NAME = "trial_finder";
+const NETWORK_NAME = "trial_primer";
 const HTML = await readFile(path.join(SITE, "index.html"), "utf8");
 const CONFIG = JSON.parse(await readFile(path.join(SITE, `${NETWORK_NAME}.network.json`), "utf8"));
 const MANIFEST = JSON.parse(await readFile(path.join(SITE, "agent-manifest.json"), "utf8"));
@@ -69,7 +69,7 @@ function freshPage({ getTrialOverride } = {}) {
     getDataDate: () => trialsApi.getDataDate({ fetchImpl }),
   };
   const document = StubDocument.fromHtml(HTML, `${BASE}/`);
-  App.page = new TrialFinderPage(document, { api, print: () => {} });
+  App.page = new TrialPrimerPage(document, { api, print: () => {} });
   return { page: App.page, document, node: (id) => document.getElementById(id), requests, control };
 }
 
@@ -163,7 +163,7 @@ test("C4: the network carries a version string, and the page footer shows the sa
   const version = CONFIG.metadata.version;
   assert.match(version, /^\d+\.\d+\.\d+$/);
   assert.ok(HTML.includes(`Assistant instructions version ${version}.`));
-  assert.ok(HTML.includes("href=\"./trial_finder.network.json\""), "the page links to its public instructions");
+  assert.ok(HTML.includes("href=\"./trial_primer.network.json\""), "the page links to its public instructions");
 });
 
 test("C4: the public network holds no secret and no personal detail", () => {
@@ -610,7 +610,7 @@ test("C1, C3: the front agent hands the explainer only its request; the explaine
   const front = model.calls[0];
   assert.ok(JSON.stringify(front.messages).includes("SECRET-EARLIER-TURN"), "the front agent sees the chat");
   const explainer = model.calls[1];
-  assert.ok(explainer.messages[0].content.includes("You help the Trial Finder assistant explain one clinical study's criteria."));
+  assert.ok(explainer.messages[0].content.includes("You help the Trial Primer assistant explain one clinical study's criteria."));
   assert.equal(JSON.stringify(explainer.messages).includes("SECRET-EARLIER-TURN"), false, "the explainer sees none of the chat");
   const userTurns = explainer.messages.filter((message) => message.role === "user").map((message) => message.content);
   assert.deepEqual(userTurns, [EXPLAINER_REQUEST], "the explainer gets the request as plain text, and nothing else");
@@ -639,6 +639,18 @@ test("C6: the explainer's instructions define each state by what must be shown, 
   assert.ok(examples.some((line) => line.includes("cannot_tell") && line.includes("did not say")));
   assert.ok(examples.some((line) => line.includes("FEV1")));
   assert.ok(instructions.length < 5000, `explainer instructions are ${instructions.length} characters; the budget is 5,000`);
+});
+
+// The eval run of Dec 29, 2026, case E1: told "I have had asthma for 3 years", the front
+// agent passed on "physician-diagnosed by their own words", and the page showed it as a fact
+// (OPEN_QUESTIONS.md B37). Only instructions can ask for this: the guard cannot see the chat.
+test("facts keep the visitor's own words: both agents are told so, and what a condition does not say", () => {
+  const front = network().getAgentSpec("trial_guide").instructions;
+  assert.ok(front.includes("every fact the visitor stated that may matter, in their exact words"));
+  assert.ok(front.includes("Visitor said: 'I am 54'.\" Add nothing."));
+  const explainer = network().getAgentSpec("study_explainer").instructions;
+  assert.ok(explainer.includes("Having a condition, even for years, does not say who diagnosed it, how severe it is, or how it is treated."));
+  assert.ok(explainer.includes("leave it out of visitor_facts and do not rely on it."));
 });
 
 test("W5 through the runtime: notes before the study is fetched are refused; after the fetch they show", async () => {
@@ -695,7 +707,7 @@ test("T6: when the explainer fails, the front agent is told and the conversation
   const model = {
     async chat(request) {
       calls.push(request);
-      if (request.messages[0].content.includes("You help the Trial Finder assistant explain")) throw new Error("provider down");
+      if (request.messages[0].content.includes("You help the Trial Primer assistant explain")) throw new Error("provider down");
       return calls.length === 1
         ? { content: "", toolCalls: [{ id: "c1", type: "function", function: { name: "study_explainer", arguments: JSON.stringify({ request: EXPLAINER_REQUEST }) } }] }
         : { content: "I could not read the study's criteria just now. Please try again.", toolCalls: [] };
@@ -795,6 +807,8 @@ test("D8: the front agent is told to send the partner only the condition and the
   const instructions = network().getAgentSpec("trial_guide").instructions;
   assert.ok(instructions.includes("call support_desk (Fernhollow Asthma Friends) with the condition and question only; never age, sex or place unless asked."));
   assert.ok(instructions.includes("so keep it shorter"), "requests stay under the card's 140 characters");
+  // The eval run of Dec 29, 2026, case P2: after a "no" it said it could not reach the partner.
+  assert.ok(instructions.includes("If they decline, say they chose not to ask; it did not fail."));
 });
 
 /** A front-agent run whose consent card answers as told, and whose partner is a stand-in. */
@@ -851,7 +865,7 @@ test("D8: when the visitor allows it, the partner gets the request text and noth
   assert.deepEqual(invoked[0].sly_data, {});
 });
 
-test("run by another site, Trial Finder's network gets none of this page's tools", async () => {
+test("run by another site, Trial Primer's network gets none of this page's tools", async () => {
   const net = network();
   const ctx = { ...context(net, await registry(), null), isTop: false };
   for (const agent of CONFIG.tools) {
@@ -859,10 +873,10 @@ test("run by another site, Trial Finder's network gets none of this page's tools
     assert.equal([...table.toolByName.keys()].some((name) => name.startsWith("website_")), false, `${agent.name} is offered site tools`);
   }
   // Its first sentence is about all a caller learns, so it names what the site offers.
-  assert.match(net.getAgentSpec("trial_guide").instructions.trim(), /^You are the assistant on the Trial Finder website, at https:\/\/trial-finder\.pages\.dev\/\. You help patients and caregivers find clinical studies/);
+  assert.match(net.getAgentSpec("trial_guide").instructions.trim(), /^You are the assistant on the Trial Primer website, at https:\/\/trial-primer\.pages\.dev\/\. You help patients and caregivers find clinical studies/);
   // Asked by another site, it has no search; it says so plainly and gives its address
   // (Scott's live test, Nov 18, 2026: it reported the missing tool as a fault).
-  assert.ok(net.getAgentSpec("trial_guide").instructions.includes("If another site's assistant asks you, you cannot search from there. That is expected, not a fault: say Trial Finder searches public study records on its own site, and give its address."));
+  assert.ok(net.getAgentSpec("trial_guide").instructions.includes("If another site's assistant asks you, you cannot search from there. That is expected, not a fault: say Trial Primer searches public study records on its own site, and give its address."));
 });
 
 // ---------------------------------------------------------------------------------
@@ -952,7 +966,7 @@ test("each entry in the agent list is a button that Enter and Space open, named 
   const { StubElement } = await import("../vendor/agentify-website/templates/tests/stub_element.mjs");
   const entry = new StubElement("div");
   const name = new StubElement("div");
-  name.textContent = "Trial Finder";
+  name.textContent = "Trial Primer";
   entry.provide(".ns-aname", [name]);
   let clicks = 0;
   entry.click = () => { clicks += 1; };
@@ -960,13 +974,13 @@ test("each entry in the agent list is a button that Enter and Space open, named 
   AssistantMount.agentButton(entry);
   assert.equal(entry.getAttribute("role"), "button");
   assert.equal(entry.tabIndex, 0, "it is in the Tab order");
-  assert.equal(entry.getAttribute("aria-label"), "Trial Finder: show its instructions and what it did");
+  assert.equal(entry.getAttribute("aria-label"), "Trial Primer: show its instructions and what it did");
   assert.equal(entry.handlers.keydown.length, 1, "set up once, however often the runtime redraws");
   entry.dispatch("keydown", { key: "Enter" });
   entry.dispatch("keydown", { key: " " });
   entry.dispatch("keydown", { key: "a" });
   assert.equal(clicks, 2, "Enter and Space open it; other keys do nothing");
-  assert.equal(AssistantMount.dialogOpener, "Trial Finder", "the page remembers which entry opened the dialog");
+  assert.equal(AssistantMount.dialogOpener, "Trial Primer", "the page remembers which entry opened the dialog");
 });
 
 test("the agent dialog takes focus, keeps Tab inside, closes with Escape, and hands focus back", async () => {
@@ -974,7 +988,7 @@ test("the agent dialog takes focus, keeps Tab inside, closes with Escape, and ha
   const modal = new StubElement("div");
   const card = new StubElement("div");
   const title = new StubElement("h4");
-  title.textContent = "🔬 Trial Finder";
+  title.textContent = "🔬 Trial Primer";
   const close = new StubElement("button");
   let closed = 0;
   close.click = () => { closed += 1; };
@@ -986,7 +1000,7 @@ test("the agent dialog takes focus, keeps Tab inside, closes with Escape, and ha
   AssistantMount.dialogShown(modal);
   assert.equal(card.getAttribute("role"), "dialog");
   assert.equal(card.getAttribute("aria-modal"), "true");
-  assert.equal(card.getAttribute("aria-label"), "🔬 Trial Finder");
+  assert.equal(card.getAttribute("aria-label"), "🔬 Trial Primer");
   assert.equal(card.tabIndex, 0, "the instructions can be scrolled from the keyboard");
   assert.equal(close.getAttribute("aria-label"), "Close");
   assert.equal(close.focused, true, "focus moves into the dialog");
@@ -1005,10 +1019,10 @@ test("the agent dialog takes focus, keeps Tab inside, closes with Escape, and ha
   other.provide(".ns-aname", [otherName]);
   const opener = new StubElement("div");
   const openerName = new StubElement("div");
-  openerName.textContent = "Trial Finder";
+  openerName.textContent = "Trial Primer";
   opener.provide(".ns-aname", [openerName]);
   document.provide("#ns-anodes .ns-anode", [other, opener]);
-  AssistantMount.dialogOpener = "Trial Finder";
+  AssistantMount.dialogOpener = "Trial Primer";
   AssistantMount.dialogHidden();
   assert.equal(opener.focused, true, "focus goes back to the entry that opened it, even after a redraw");
   assert.notEqual(other.focused, true);

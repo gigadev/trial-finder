@@ -13,12 +13,12 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const TRIAL_FINDER = "https://trial-finder.pages.dev";
+const TRIAL_PRIMER = "https://trial-primer.pages.dev";
 const FERNHOLLOW = "https://fernhollow-asthma-friends.pages.dev";
 
 const SITES = {
-  site: { network: "trial_finder", partner: FERNHOLLOW, usesClinicalTrials: true },
-  partner: { network: "support_desk", partner: TRIAL_FINDER, usesClinicalTrials: false },
+  site: { network: "trial_primer", partner: FERNHOLLOW, usesClinicalTrials: true },
+  partner: { network: "support_desk", partner: TRIAL_PRIMER, usesClinicalTrials: false },
 };
 
 /** Read a _headers file into rules: { pattern, set: [[name, value]], remove: [name] , order }. */
@@ -161,8 +161,8 @@ for (const [dir, site] of Object.entries(SITES)) {
 }
 
 test("the two sites' policies name each other, and the addresses the networks use", async () => {
-  const trialFinder = JSON.parse(await readFile(path.join(ROOT, "site/agent-manifest.json"), "utf8"));
+  const trialPrimer = JSON.parse(await readFile(path.join(ROOT, "site/agent-manifest.json"), "utf8"));
   const fernhollow = JSON.parse(await readFile(path.join(ROOT, "partner/agent-manifest.json"), "utf8"));
-  assert.deepEqual(trialFinder.allowed_peers, [FERNHOLLOW]);
-  assert.deepEqual(fernhollow.allowed_peers, [TRIAL_FINDER]);
+  assert.deepEqual(trialPrimer.allowed_peers, [FERNHOLLOW]);
+  assert.deepEqual(fernhollow.allowed_peers, [TRIAL_PRIMER]);
 });

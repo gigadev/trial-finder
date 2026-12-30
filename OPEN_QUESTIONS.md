@@ -997,6 +997,54 @@ Nobody has opened the submission form itself, which needs a sign-in.
   from **Nov 17, 2026**, and it holds task 1's test and setup (B11). The description says
   Nov 17. Both are inside the submission period, which opened on Nov 11.
 
+### B36. Dec 29, 2026: the site is renamed from "Trial Finder" to "Trial Primer"
+
+- **Why:** Scott's trademark search found no live federal mark for "Trial Finder", but an
+  ordinary web search found `trialfinder.io`, a site of the same name that searches
+  ClinicalTrials.gov for patients. Its domain was registered on Mar 6, 2026, and the Internet
+  Archive has a copy of the working site from Apr 10, 2026, seven months before our first
+  commit. Its headline is "Find trials you actually qualify for", the claim ours is built not
+  to make. This settles HANDOFF §16 q1 and items a and b of the list after it.
+- **The new name:** a primer is a short, plain introduction. Scott searched
+  tmsearch.uspto.gov (no results) and the web, where "clinical trial primer" is a common
+  phrase for a guide and no product or site of that name turned up. It is descriptive, so it
+  is hard to own. That is accepted. None of this is a legal opinion.
+- **"Fernhollow Asthma Friends" stays.** One live federal mark, FERNHOLLOW (registration
+  8541626), covers kitchenware only. Use the full name in the video, never "Fernhollow" alone.
+- **What changed:** the name, the address and the network's name, everywhere live, with the
+  instructions at 0.8.1 and Fernhollow's at 0.2.1. Nothing else in the instructions changed.
+- **What did not:** the GitHub repository's address (renaming it could disturb the hosting),
+  and records of the past: older entries here, the task 10 review, eval transcripts and
+  use-test reports. The old Cloudflare project still deploys `site/`; Scott can delete it
+  after the new address is checked, and before submitting.
+- **Another neighbour (adds to B31):** `github.com/Driedsandwich/trial-questions`, created
+  Nov 9, 2026, turns ClinicalTrials.gov criteria into questions for a doctor. It was not on
+  the challenge's list of 413 sites. Our description does not claim to be the only one.
+
+### B37. Dec 29, 2026: two eval fails fixed in the instructions (0.8.2)
+
+- **The run at 0.8.1 scored 23/25,** grades confirmed by Scott. E1: the assistant wrote down
+  a doctor's diagnosis the visitor never mentioned, and the page showed it as the visitor's
+  own fact. P2: after the visitor said no to asking Fernhollow, it said it could not reach it.
+  Scott chose to fix both before the rename is merged, in the same pull request.
+- **E1, both ends.** `trial_guide` must pass on facts in the visitor's exact words.
+  `study_explainer` is told that having a condition does not say who diagnosed it, how severe
+  it is or how it is treated, and to drop any detail marked as implied or in brackets. One of
+  its four examples now shows this. The example is about migraine, not the eval's asthma
+  question, so the eval stays a fair test. It replaces the pregnancy example.
+- **P2:** `trial_guide` must say the visitor chose not to ask, not that it failed.
+- **To make room** (5,000 characters at most), five short phrases elsewhere in `trial_guide` were
+  trimmed, with the same meaning. No line a test protects was changed.
+- **This is asking, not enforcing (W4).** The guard cannot see the chat, so code cannot check
+  a fact against what the visitor typed. The page does list the facts it used, so the visitor
+  can see a wrong one.
+- **Run again on Dec 30 (UTC):** 24/25, with E1 and P2 passing 3 of 3 (`eval/RESULTS.md`).
+  S5 failed, as on Dec 22: it asks for a real condition instead of searching a made-up word.
+- **Found in that run, not fixed:** when the place is a state, the count of recruiting sites
+  "in place" given to the assistant is always 0, because the code counts city matches only.
+  The sites themselves are listed correctly. Scott's decision: fix it after the rename is
+  merged, in its own pull request.
+
 ---
 
 ## C. Decisions waiting on Scott

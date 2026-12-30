@@ -1,4 +1,4 @@
-# Response headers for Trial Finder on Cloudflare Pages (HANDOFF.md §11; the skill's
+# Response headers for Trial Primer on Cloudflare Pages (HANDOFF.md §11; the skill's
 # references/bundle_and_hosting.md, "Static hosting"). Cloudflare joins the values of
 # every rule that matches a path, in this order, so a later rule that needs a different
 # value first removes the header with "! Name" (developers.cloudflare.com/pages/
@@ -20,7 +20,7 @@
 # The public agent files: any site, and any site's assistant, may read them.
 /agent-manifest.json
   Access-Control-Allow-Origin: *
-/trial_finder.network.json
+/trial_primer.network.json
   Access-Control-Allow-Origin: *
 /links.json
   Access-Control-Allow-Origin: *

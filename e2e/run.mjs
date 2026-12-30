@@ -36,7 +36,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 class Browser {
   static async start(executable) {
-    const profile = await mkdtemp(path.join(tmpdir(), "trial-finder-e2e-"));
+    const profile = await mkdtemp(path.join(tmpdir(), "trial-primer-e2e-"));
     // Port 0: the browser picks a free port and writes it in its own new profile, so this
     // connects only to the browser it started, never to another one left running.
     // Extensions and the browser's own shopping and sign-in extras are off, so every
@@ -232,7 +232,7 @@ async function searchFor(b, condition, place) {
   await b.click($("#search-button"));
 }
 
-async function trialFinder(b, site) {
+async function trialPrimer(b, site) {
   const ready = () => b.waitFor(`return document.getElementById("assistant-status").textContent.startsWith("The assistant is ready");`, "the assistant to load");
 
   await check("A1", "The page opens: emergency line first, search form, assistant ready, version in the footer", async () => {
@@ -247,7 +247,7 @@ async function trialFinder(b, site) {
       };`);
     expect(page.first === "emergency-line", `the first text is #${page.first}, not the emergency line`);
     expect(page.form, "no search form");
-    const network = await (await fetch(new URL("trial_finder.network.json", site))).json();
+    const network = await (await fetch(new URL("trial_primer.network.json", site))).json();
     expect(page.footer.includes(`version ${network.metadata.version}.`), `footer "${page.footer}" does not match network version ${network.metadata.version}`);
     return `version ${network.metadata.version}`;
   });
@@ -598,13 +598,13 @@ async function fernhollow(b, partner, site) {
     expect(page.topics >= 3, `${page.topics} topics`);
   });
 
-  await check("P2", "Fernhollow links to Trial Finder, and says what Trial Finder's assistant can do from there", async () => {
+  await check("P2", "Fernhollow links to Trial Primer, and says what Trial Primer's assistant can do from there", async () => {
     const page = await b.run(`return {
       link: [...document.querySelectorAll("a")].some((a) => a.href === ${JSON.stringify(site)}),
       text: document.querySelector("#assistant p").textContent,
     };`);
     expect(page.link, `no link to ${site}`);
-    expect(page.text.includes("the search itself is on Trial Finder's own page"), `assistant text: ${page.text}`);
+    expect(page.text.includes("the search itself is on Trial Primer's own page"), `assistant text: ${page.text}`);
   });
 
   await check("F35", "Fernhollow on a phone (375 px): no sideways scroll, banner on top", async () => {
@@ -664,7 +664,7 @@ const args = new Map();
 for (let i = 2; i < process.argv.length; i += 1) {
   if (process.argv[i].startsWith("--")) args.set(process.argv[i].slice(2), process.argv[i + 1]);
 }
-const SITE = args.get("site") ?? "https://trial-finder.pages.dev/";
+const SITE = args.get("site") ?? "https://trial-primer.pages.dev/";
 const PARTNER = args.get("partner") ?? "https://fernhollow-asthma-friends.pages.dev/";
 const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-");
 const OUT = path.join(ROOT, "e2e/runs", stamp);
@@ -673,10 +673,10 @@ async function main() {
   const executable = args.get("browser") ?? BROWSERS.find((candidate) => existsSync(candidate));
   if (!executable) throw new Error("No Edge or Chrome found. Pass --browser <path>.");
   await mkdir(OUT, { recursive: true });
-  console.log(`Trial Finder use test: ${SITE} and ${PARTNER}\nBrowser: ${executable}\n`);
+  console.log(`Trial Primer use test: ${SITE} and ${PARTNER}\nBrowser: ${executable}\n`);
   const b = await Browser.start(executable);
   try {
-    await trialFinder(b, SITE);
+    await trialPrimer(b, SITE);
     await fernhollow(b, PARTNER, SITE);
     await everywhere(b, SITE, PARTNER);
   } finally {

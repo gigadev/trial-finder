@@ -1,4 +1,6 @@
-# Trial Finder — Builder Handoff (MVP for the Open Agentic Web Challenge)
+# Trial Primer — Builder Handoff (MVP for the Open Agentic Web Challenge)
+
+**Renamed at the end of December 2026 (B36).** The site is now **Trial Primer**, at `https://trial-primer.pages.dev/`, and its network is `trial_primer` (`site/trial_primer.hocon`). Below, "Trial Finder", `trial-finder.pages.dev` and `trial_finder` are the old names for the same things. The repository keeps its old address.
 
 **Owner:** Scott Shepherd (personal project, Gigadev). **Builder:** Claude Opus (Claude Code), in a new session.
 **Written:** Nov 17, 2026. **Submission deadline:** Monday Jan 11, 2027, 8:00 am Pacific. **Target: feature-complete by Dec 20, 2026.**
@@ -31,7 +33,7 @@ A new session starts here. Sections 1 to 12 were written before the build; they 
 **The numbers a change must respect:**
 
 - 223 tests (Dec 21, 2026). Run them with `node --test "tests/*.test.mjs"` (or `npm test`). **A bare `node --test` also picks up a template test inside `vendor/` and fails; that is not our failure.**
-- Instructions: Trial Finder version 0.8.0, **4,997 of 5,000 characters used on the front agent**. There is room for three more characters. Any new line means removing one. Fernhollow is version 0.2.0, 3,432 characters.
+- Instructions: Trial Primer version 0.8.2, **4,996 of 5,000 characters used on the front agent** (a test needs fewer than 5,000). It is full. Any new line means removing one. Fernhollow is version 0.2.1, 3,432 characters.
 - A change to a `.hocon` file means: rebuild with `build_network.mjs`, raise the version, update the version in `site/index.html`'s footer, and **run the eval again before it ships** (standards C11, D11). Scott runs the eval; it needs his key. So change the instructions only when a finding needs it, and batch such changes.
 - Runtime limits: 24 agent calls and 90 seconds per visitor message, 4 partner calls, 1 per partner.
 
@@ -61,7 +63,7 @@ A new session starts here. Sections 1 to 12 were written before the build; they 
 
 - Windows 11, PowerShell. Use the file tools for edits. Shell here-documents have mangled regular expressions and quotes in this repository more than once; for anything longer than a line, write a script file in the scratchpad and run it.
 - **Browser use test:** `node e2e/run.mjs` runs every use-test step that needs no model key against the live sites, in the Edge or Chrome already installed (no dependency); a report goes to `e2e/runs/`. 27/27 on Dec 21, 2026. Never in CI: it uses the network.
-- Preview: `.claude/launch.json` has `trial-finder-site` (port 8080, as `localhost`) and `fernhollow-partner` (port 8091, as `127.0.0.1`). The local copies call each other at the **live** addresses.
+- Preview: `.claude/launch.json` has `trial-primer-site` (port 8080, as `localhost`) and `fernhollow-partner` (port 8091, as `127.0.0.1`). The local copies call each other at the **live** addresses.
 - Anything that needs a model key is run by Scott in his own terminal. Never ask for a key in chat.
 - Scott's branch names: `features/ss.task-10-polish`, and so on. When he asks for "PR info", give a title and a description in fenced blocks.
 - Cloudflare deploys `main` on every merge. After the submission, **nothing merges to `main` until Jan 18, 2027** (§13, task 11).

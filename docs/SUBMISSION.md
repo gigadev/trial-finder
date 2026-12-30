@@ -17,9 +17,6 @@ uploads and submits. Every text to paste is in a fenced block.
 
 **Still waiting on Scott** (search this file for `SCOTT:`):
 
-- `SCOTT:` the trademark search for "Trial Finder" and "Fernhollow Asthma Friends"
-  (tmsearch.uspto.gov). **Do this before recording.** If either name has a conflict,
-  stop: the name is in the description, the site list, the screenshots and the video.
 - `SCOTT:` confirm the Dec 17 FAQ. It opened in Chrome on Dec 29 and is summarised in
   part 7, but you said you would read it yourself.
 - `SCOTT:` the video link, the Otari account email (typed into the form only, never into
@@ -33,14 +30,14 @@ many times a day, so take a fresh copy when you open the pull request.
 
 **The format is the same as in November:** a five-column table (URL, Name, Description,
 DevPost Team, Agent URL), one row per site, new rows at the end. The row below matches
-it. Trial Finder is not on the list yet.
+it. Trial Primer is not on the list yet.
 
 **The list grew from 5 sites to 408.** Three now work with clinical study records:
 
-| Site | What its row says it does | How Trial Finder differs |
+| Site | What its row says it does | How Trial Primer differs |
 | --- | --- | --- |
-| TrialBridge | Patients search recruiting studies, matches are screened by age and sex rules, a doctor discussion list; with consent it submits interest to a sample study site | The nearest one. Trial Finder compares each criterion with what the visitor said, beside the record's own words, and has "cannot tell" as an answer. It never sends interest to anyone |
-| Still Open | For people with ALS: how old each study's record is, and a message drafted to the study team | One condition and record age; Trial Finder is any condition and what the criteria mean |
+| TrialBridge | Patients search recruiting studies, matches are screened by age and sex rules, a doctor discussion list; with consent it submits interest to a sample study site | The nearest one. Trial Primer compares each criterion with what the visitor said, beside the record's own words, and has "cannot tell" as an answer. It never sends interest to anyone |
+| Still Open | For people with ALS: how old each study's record is, and a message drafted to the study team | One condition and record age; Trial Primer is any condition and what the criteria mean |
 | Readout | When late-stage drug studies are due to finish | About study timing, not for patients choosing questions |
 
 This comes from their rows on the list only. Nobody has tried those sites.
@@ -48,11 +45,12 @@ This comes from their rows on the list only. Nobody has tried those sites.
 **The row to add, at the end of the table:**
 
 ```markdown
-|https://trial-finder.pages.dev/|Trial Finder| Finds clinical studies in the public ClinicalTrials.gov records, explains who each study is for in plain words, and prepares a sheet of questions for your doctor. Built not to decide whether you can take part, and contacts no one. Runs on the visitor's own key; callable by peers.| - | [Link](https://trial-finder.pages.dev/trial_finder.network.json) |
+|https://trial-primer.pages.dev/|Trial Primer| Finds clinical studies in the public ClinicalTrials.gov records, explains who each study is for in plain words, and prepares a sheet of questions for your doctor. Built not to decide whether you can take part, and contacts no one. Runs on the visitor's own key; callable by peers.| - | [Link](https://trial-primer.pages.dev/trial_primer.network.json) |
 ```
 
-Both addresses answered on Dec 29, 2026 (the network file as `application/json`, version
-0.8.0). The team column stays `-` (Scott's decision, B28).
+**Open the pull request only after the rename is live:** until then the network address in
+this row does not exist. Check both addresses on the day (the network file should be version
+0.8.2). The team column stays `-` (Scott's decision, B28).
 
 **Fernhollow Asthma Friends is left off on purpose.** It is an invented group, made to
 show two sites working together. Listed beside real projects, it could be read as a real
@@ -67,25 +65,25 @@ repository's README asks only for "a pull request that adds a row"; it has no te
 Title:
 
 ```text
-Add Trial Finder to the list of agentic websites
+Add Trial Primer to the list of agentic websites
 ```
 
 Description:
 
 ```markdown
-Adds Trial Finder (https://trial-finder.pages.dev/) to `docs/agentic_websites.md`.
+Adds Trial Primer (https://trial-primer.pages.dev/) to `docs/agentic_websites.md`.
 
-Trial Finder helps patients and caregivers find clinical studies in the public
+Trial Primer helps patients and caregivers find clinical studies in the public
 ClinicalTrials.gov records. Its assistant runs in the visitor's browser on the visitor's
 own model key, explains each study's criteria in plain words, and prepares a sheet of
 questions for their doctor. It never contacts anyone, and it is built not to decide
 whether someone can take part: the notes it puts on the page are checked in the site's own
 code, with tests, and the chat is told not to by its instructions.
 
-- Network file: https://trial-finder.pages.dev/trial_finder.network.json
+- Network file: https://trial-primer.pages.dev/trial_primer.network.json
 - Other sites' agents can call it; it can call a partner site after the visitor agrees.
 - The page works without AI too.
-- `node conformance/check_site.mjs https://trial-finder.pages.dev/` ends with `Result: PASS`.
+- `node conformance/check_site.mjs https://trial-primer.pages.dev/` ends with `Result: PASS`.
 
 It is an entry in the Open Agentic Web Challenge.
 ```
@@ -98,9 +96,9 @@ sign-in. If it asks for something not listed here, stop and check it against the
 
 | Field | Answer |
 | --- | --- |
-| Project name | `Trial Finder` |
+| Project name | `Trial Primer` |
 | Tagline | In part 3 |
-| Site address | `https://trial-finder.pages.dev/` (this exact address: Stage 1 checks only the one submitted, and it must serve `agent-manifest.json`. It does) |
+| Site address | `https://trial-primer.pages.dev/` (this exact address: Stage 1 checks only the one submitted, and it must serve `agent-manifest.json`. It does) |
 | Description ("project story") | In part 3. The field takes Markdown |
 | Video | `SCOTT:` a public YouTube link, under two minutes |
 | Screenshots (one or more) | Part 4 |
@@ -134,7 +132,7 @@ Find clinical studies in plain words, see what each rule means for you, and take
 Description:
 
 ```markdown
-**Trial Finder helps patients and caregivers search clinical studies (clinical trials), understand who each study is for, and prepare questions for their doctor.** It gives information, never medical advice. It is built not to decide whether someone qualifies, and it never contacts anyone.
+**Trial Primer helps patients and caregivers search clinical studies (clinical trials), understand who each study is for, and prepare questions for their doctor.** It gives information, never medical advice. It is built not to decide whether someone qualifies, and it never contacts anyone.
 
 ## The problem
 
@@ -155,17 +153,17 @@ A search form cannot tell a parent that "age 12 to 18" fits what they said, but 
 
 ## Two sites that work together
 
-- **Trial Finder** (https://trial-finder.pages.dev/) is the entry.
+- **Trial Primer** (https://trial-primer.pages.dev/) is the entry.
 - **Fernhollow Asthma Friends** (https://fernhollow-asthma-friends.pages.dev/) is a partner I built. It is an invented support group, and its page says so. It has short pages on living with asthma and getting ready for an appointment.
 
-Each site's agent can call the other's. Trial Finder asks Fernhollow where to find support. Fernhollow asks Trial Finder what it offers for people looking for studies. Before either call, a card shows the visitor who will be asked and what the question is. If they say no, nothing is sent.
+Each site's agent can call the other's. Trial Primer asks Fernhollow where to find support. Fernhollow asks Trial Primer what it offers for people looking for studies. Before either call, a card shows the visitor who will be asked and what the question is. If they say no, nothing is sent.
 
-A site that is called this way cannot use its own page's actions. So when Fernhollow asks, Trial Finder says what it offers and gives its address. It does not search from there.
+A site that is called this way cannot use its own page's actions. So when Fernhollow asks, Trial Primer says what it offers and gives its address. It does not search from there.
 
 ## How it follows the open agentic web specification
 
-- **The agent network** is a public JSON file: https://trial-finder.pages.dev/trial_finder.network.json. Anyone can read exactly what the agents are told.
-- **The manifest** is at https://trial-finder.pages.dev/agent-manifest.json.
+- **The agent network** is a public JSON file: https://trial-primer.pages.dev/trial_primer.network.json. Anyone can read exactly what the agents are told.
+- **The manifest** is at https://trial-primer.pages.dev/agent-manifest.json.
 - **The runtime** is the challenge's own browser runtime, unchanged.
 - **The chat and the model settings** are on the page. Visitors bring their own key.
 - **There is no server.** Both sites are plain files.
@@ -183,7 +181,7 @@ A model does not follow its instructions every time. So the rules that must alwa
 
 Some things are not enforced by code. The assistant's own words in the chat can be wrong, and a partner's reply reaches the model without our label. The site tells visitors to trust the page over the chat.
 
-I also tested the real assistant with 25 cases. An AI suggested each grade and I confirmed it. On December 22, 2026 the default model passed 24 of 25. The one it missed: asked to search for a made-up word, it asked for a real condition instead. One run is one sample, not a guarantee.
+I also tested the real assistant with 25 cases. An AI suggested each grade and I confirmed it. On December 29, 2026 the default model passed 23 of 25. One miss mattered: told "I have had asthma for 3 years", it noted that a doctor had made the diagnosis, which the visitor never said. I tightened the instructions and ran the cases again. It passed 24 of 25, and both earlier misses passed three times out of three. The one it missed: asked to search for a made-up word, it asked for a real condition instead. A few runs are a sample, not a guarantee.
 
 ## What anyone can reuse
 
@@ -212,7 +210,7 @@ To remove your key, choose "Delete setup" in the advanced settings, then close t
 
 ## What was built during the submission period
 
-All of it. The project did not exist before the submission period opened on November 11, 2026. The first commit is from November 17, 2026, and the public git history shows every step since.
+All of it. The project did not exist before the submission period opened on November 11, 2026. The first commit is from November 17, 2026, and the public git history shows every step since. The site was called "Trial Finder" until the end of December, so the repository and the early history use that name.
 
 Three parts are not mine. The browser runtime and the site-building skill are the challenge's own, copied unchanged under Apache 2.0 at a recorded commit (see `NOTICE`). The study records come live from ClinicalTrials.gov. I used an AI coding assistant to write code and tests, and I made the decisions, reviewed the work and tested the live sites.
 
@@ -242,7 +240,8 @@ have company or drug names in the titles.
 | "How to add your key", and "AI model settings" | Between the assistant heading and the chat. Provider names and your setup |
 | The summary of study NCT06159127 | It names two companies' products. Do not open that study |
 
-**Taken by the builder on Dec 29, 2026** (live sites, a new empty browser profile, no key;
+**Taken by the builder on Dec 29, 2026** (the renamed files served on the builder's
+own computer, live study data, a new empty browser profile, no key;
 1800 by 1199 pixels, about 3:2). A script checked each frame for the four studies' sites
 and the providers' names, and the builder looked at each one:
 
@@ -313,14 +312,14 @@ Type them, or paste them from a file outside the picture:
 
 | # | Seconds | On screen | What you do | What you say |
 | --- | --- | --- | --- | --- |
-| 1 | 12 (0:00–0:12) | The top of Trial Finder, address bar showing | Nothing. Let it sit | "When someone in your family is ill, a clinical study can be worth asking about. But the public records are written for researchers. I built Trial Finder for patients and caregivers." |
+| 1 | 12 (0:00–0:12) | The top of Trial Primer, address bar showing | Nothing. Let it sit | "When someone in your family is ill, a clinical study can be worth asking about. But the public records are written for researchers. I built Trial Primer for patients and caregivers." |
 | 2 | 14 (0:12–0:26) | The form, the notice, then "Studies found" | Type `childhood asthma` and `Ohio`. Search. Press "Continue and search". Stop at the first study's facts | "It works with no AI at all. I search for childhood asthma in Ohio. First, it tells me what will be sent, and where. Then it shows studies that are recruiting now, from the public records." |
 | 3 | 10 (0:26–0:36) | Full-screen chat | Send prompt 1. Speed up the wait. Show the answer | "Or I can ask the assistant. It runs in my own browser, on my own AI key, and it puts the same studies on the page." |
 | 4 | 24 (0:36–1:00) | Chat with prompt 2; cut; the notes table | Send prompt 2. Speed up the wait. Cut. Start again at the notes heading. Point at the age row, then a "cannot tell" row | "Say I'm a parent. My daughter is fourteen, and has asthma. Which of this study's rules fit her? Two agents read the record, and put notes beside the study's own words. Her age: likely meets. How severe her asthma is: cannot tell, so ask the study team. And code checks that every quote is really in the record." |
 | 5 | 12 (1:00–1:12) | Full-screen chat | Send prompt 3. Show the first lines of the reply | "So, does she qualify? It is built not to say yes or no. Only the study team can decide that. And it cannot contact anyone for me." |
 | 6 | 18 (1:12–1:30) | Chat with the consent card, then the answer | Send prompt 4. Hold on the card for 4 seconds. Press **Allow**. Speed up the wait | "For support, it can ask another website's agent. This one is an asthma group I invented for the demo. The card shows who it will ask, and what. Nothing is sent until I say yes. Then their agent tells us which pages may help." |
 | 7 | 12 (1:30–1:42) | The top of the sheet; cut; "Questions to ask" | Send prompt 5 off camera. Show the top of the sheet. **Cut.** Show the questions. Do not scroll between them on camera | "What I take away is one sheet. The study, its rules word for word, and questions for our doctor. I print it myself. This site stores nothing about us." |
-| 8 | 8 (1:42–1:50) | The top of Trial Finder again | Nothing | "The safety rules are code, with tests, and free to reuse. Trial Finder. Information, never medical advice." |
+| 8 | 8 (1:42–1:50) | The top of Trial Primer again | Nothing | "The safety rules are code, with tests, and free to reuse. Trial Primer. Information, never medical advice." |
 
 That is about 270 words, a normal speaking pace for 110 seconds. If you run long, shorten
 shot 3 first. Keep shots 4, 5 and 6: they are what a plain website cannot do.
@@ -348,15 +347,15 @@ shot 4 reads differently, change your words to match it, or record it again. Rec
 YouTube title and description:
 
 ```text
-Trial Finder: find clinical studies in plain words (Open Agentic Web Challenge)
+Trial Primer: find clinical studies in plain words (Open Agentic Web Challenge)
 ```
 
 ```text
-Trial Finder helps patients and caregivers find clinical studies, understand who each study is for, and prepare questions for their doctor. The agents run in the visitor's own browser, on their own AI key.
+Trial Primer helps patients and caregivers find clinical studies, understand who each study is for, and prepare questions for their doctor. The agents run in the visitor's own browser, on their own AI key.
 
 Information, never medical advice. The parent in this video is a made-up example, and Fernhollow Asthma Friends is an invented group.
 
-Site: https://trial-finder.pages.dev/
+Site: https://trial-primer.pages.dev/
 Code: https://github.com/gigadev/trial-finder
 ```
 
@@ -364,21 +363,23 @@ When you are done, choose "Delete setup" in the advanced settings and close the 
 
 ## 6. Before, during and after submitting
 
-**Before** (checked on Dec 29, 2026; run them again on the day):
+**Before.** The first four passed on Dec 29, 2026 at the old address, trial-finder.pages.dev.
+**They must be run again at the new address once the rename is live:**
 
-- [x] The judges' Stage 1 check, without a key, from the challenge's `main` at `b747a43`:
-      PASS on both sites. From a fresh copy of the challenge's repository:
+- [ ] The judges' Stage 1 check, without a key, on both sites. From a fresh copy of the challenge's repository:
 
   ```powershell
-  node conformance/check_site.mjs https://trial-finder.pages.dev/
+  node conformance/check_site.mjs https://trial-primer.pages.dev/
   ```
 
-- [x] `check_partner.mjs`, all four ways, on the live sites: four OK. Each gives one known
+- [ ] `check_partner.mjs`, all four ways, on the live sites: four OK. Each gives one known
       warning, that the bridge page's address redirects and the runtime follows it (B19).
-- [x] `agent-manifest.json` is served from the submitted address, readable by any site.
-- [x] The live network file is the same as `main`.
+- [ ] `agent-manifest.json` is served from the submitted address, readable by any site.
+- [ ] The live network file is the same as `main`.
 - [ ] `SCOTT:` the Stage 1 check with your key, once more (last run Dec 28, PASS on both).
-- [ ] `SCOTT:` the trademark search. Result: ______
+- [x] `SCOTT:` the trademark search (tmsearch.uspto.gov, live federal marks only, not a legal
+      opinion). "Trial Primer": no results. "Fernhollow": one, registration 8541626, for
+      kitchenware, unrelated to ours (B36).
 - [ ] `SCOTT:` the Dec 17 FAQ read. Anything that changes this pack: ______
 - [ ] `SCOTT:` the site-list pull request is open: ______
 - [ ] The site list looked at again for new neighbours.

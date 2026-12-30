@@ -1,4 +1,4 @@
-# Agent standards — Trial Finder
+# Agent standards — Trial Primer
 
 The rules for every place an AI model is involved in this project: the agents that run in the visitor's browser, the site actions they call, and the AI coding agent that builds the site.
 

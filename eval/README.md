@@ -1,4 +1,4 @@
-# The Trial Finder eval
+# The Trial Primer eval
 
 25 short conversations with the real assistant on a real model, graded by a person
 (HANDOFF.md §12; docs/AGENT_STANDARDS.md D11). They are run by hand with your own key,

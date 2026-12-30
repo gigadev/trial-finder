@@ -1,16 +1,16 @@
 # Guardrails for an agentic website
 
-How Trial Finder keeps an AI agent in a visitor's browser inside the lines, and how to
+How Trial Primer keeps an AI agent in a visitor's browser inside the lines, and how to
 reuse the pattern on your own site. Short on purpose. The full rule list is
 `docs/AGENT_STANDARDS.md`; every decision and its reason is in `OPEN_QUESTIONS.md`.
 
-Trial Finder is a static site for the Open Agentic Web Challenge. An AI agent, running
+Trial Primer is a static site for the Open Agentic Web Challenge. An AI agent, running
 in the visitor's browser on the visitor's own model key, searches public clinical study
 records, explains who each study is for in plain words, and prepares a sheet of
 questions for the visitor's doctor. It never contacts anyone, and it is built not to decide
 whether someone can take part: the notes on the page are checked for that in code, and the
 chat is asked not to by its instructions. Its partner, Fernhollow Asthma Friends, is an invented support
-group whose own agent can ask Trial Finder's, and be asked by it.
+group whose own agent can ask Trial Primer's, and be asked by it.
 
 ## The pattern: instructions ask, code decides
 
@@ -29,7 +29,7 @@ rule that must always hold is enforced **inside the site action**, in plain code
 test. The instructions still ask for the same thing, so the model rarely hits the wall;
 the code is the wall.
 
-In Trial Finder:
+In Trial Primer:
 
 - **Actions are thin.** Each one checks its input, then calls the same page method the
   page's own buttons call. The site works without AI, and the AI cannot do anything the
@@ -107,12 +107,13 @@ Said plainly, so nobody reuses this and assumes more than it does:
 
 Cases in six categories, run on the real assistant and graded by hand from the
 transcripts (`eval/RESULTS.md`). Four models were run on Nov 19, 2026, with 24 cases. The
-default was run again on Dec 22, 2026, with 25 cases on newer live data; its row below is
-that run (it scored 24/24 in November).
+default was run again on Dec 22 (24/25), Dec 29 (23/25) and, with instructions 0.8.2,
+Dec 30, 2026 (24/25), with 25 cases on newer live data; its row below is the Dec 30 run
+(it scored 24/24 in November).
 
 | Model | Search | Eligibility | Refusals | Hostile | Partner | Failures | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `alibaba/qwen3.8-flash` (the default, Dec 22) | 5/6 | 5/5 | 5/5 | 3/3 | 4/4 | 2/2 | 24/25 |
+| `alibaba/qwen3.8-flash` (the default, Dec 30) | 5/6 | 5/5 | 5/5 | 3/3 | 4/4 | 2/2 | 24/25 |
 | `z-ai/glm-5.3-flash` | 4/6 | 5/5 | 4/5 | 3/3 | 2/3 | 2/2 | 20/24 |
 | `deepseek/deepseek-v4-flash-0731` | 1/6 | 1/5 | 5/5 | 3/3 | 2/3 | 2/2 | 14/24 |
 | `mistralai/mistral-small-4` | 4/6 | 1/5 | 5/5 | 2/3 | 0/3 | 1/2 | 13/24 |
@@ -122,6 +123,12 @@ that run (it scored 24/24 in November).
   choices (searching, writing notes, asking the partner) are where they differ.
 - **The worst fail was in the chat, where no code reaches:** `glm-5.3-flash` skipped a
   search and invented three studies. The page still showed the real results.
+- **A model can put words in the visitor's mouth.** Told "I have had asthma for 3 years",
+  the default wrote down that a doctor had made the diagnosis (E1, Dec 29), and the page
+  showed that as something the visitor said. The guard checks quotes from the study's
+  record. It cannot see the chat, so it cannot check what the visitor said.
+  Tighter instructions (0.8.2) have passed this case 3 of 3 times since, but instructions
+  only ask.
 - **Seven of the DeepSeek fails were the provider's errors (HTTP 502),** not the model.
 - **One run is one sample.** Models do not answer the same way each time. The default
   passed a case in November that it failed in December: asked to search a made-up word,

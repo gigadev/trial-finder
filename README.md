@@ -1,4 +1,4 @@
-# Trial Finder
+# Trial Primer
 
 A public, static website that helps patients and caregivers find clinical studies in the
 public ClinicalTrials.gov data, read each study's eligibility criteria in plain words, and
@@ -8,6 +8,9 @@ visitor's own model key. Nothing is stored and there is no server.
 **It gives information, never medical advice.** It does not decide whether anyone can
 join a study, and it never contacts anyone.
 
+It was called "Trial Finder" until the end of December 2026. The repository's address, the
+early history and the older test records still use that name.
+
 Built for the Open Agentic Web Challenge. Not affiliated with or endorsed by the U.S.
 National Institutes of Health, the National Library of Medicine or ClinicalTrials.gov.
 
@@ -15,7 +18,7 @@ National Institutes of Health, the National Library of Medicine or ClinicalTrial
 
 | Site | Address | Agent network |
 | --- | --- | --- |
-| Trial Finder | https://trial-finder.pages.dev/ | https://trial-finder.pages.dev/trial_finder |
+| Trial Primer | https://trial-primer.pages.dev/ | https://trial-primer.pages.dev/trial_primer |
 | Fernhollow Asthma Friends (an invented partner, for the demonstration) | https://fernhollow-asthma-friends.pages.dev/ | https://fernhollow-asthma-friends.pages.dev/support_desk |
 
 Each site's assistant can ask the other, after the visitor agrees on a consent card. An
@@ -29,7 +32,7 @@ headers: the security policy, framing, and which public files other sites may re
 ## Layout
 
 ```text
-site/                      Trial Finder (one static origin)
+site/                      Trial Primer (one static origin)
   runtime/                 the challenge's browser runtime, copied unchanged
 partner/                   Fernhollow Asthma Friends, the invented partner site
   runtime/                 the same runtime, copied unchanged
