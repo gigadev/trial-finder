@@ -264,6 +264,22 @@ function matchPlace(site, placeLower) {
   return { score, match: cityHit ? "city" : stateHit || countryHit ? "region" : "none" };
 }
 
+/**
+ * True when the place typed is nothing but this site's state, its country, or both.
+ *
+ * The whole place must match, not part of it: "Cleveland, Ohio" names a city, and
+ * "West Virginia" is not Virginia.
+ */
+function isWholeRegion(site, placeLower) {
+  const plain = (value) => value.replace(/[\s,]+/g, " ").trim();
+  const place = plain(placeLower).replace(/^state of /, "").replace(/ state$/, "");
+  const state = plain(text(site.state).toLowerCase());
+  const country = plain(text(site.country).toLowerCase());
+  const states = [state, US_STATE_CODES[state]].filter(Boolean);
+  const regions = [...states, country, ...states.map((name) => `${name} ${country}`)];
+  return place !== "" && regions.includes(place);
+}
+
 function hasPoint(site) {
   return Number.isFinite(site?.geoPoint?.lat) && Number.isFinite(site?.geoPoint?.lon);
 }
@@ -298,6 +314,10 @@ function siteView(site, match, miles) {
  * recruiting overall while the site near the visitor is not, so sites in the visitor's
  * city that are not recruiting are reported separately.
  *
+ * recruitingInPlace counts recruiting sites in the visitor's city. When the place is only
+ * a state or a country, it counts every recruiting site there. "New York" and
+ * "Washington" name both a city and a state, and are counted as the state.
+ *
  * Order: when the study lists any site in the visitor's city, whatever its status, that
  * site's own coordinates stand for the place, and recruiting sites are ordered by
  * straight-line distance from it. Otherwise they are ordered by how well their address
@@ -324,7 +344,7 @@ export function selectSites(locations, place) {
       total: all.length,
       recruiting: recruiting.length,
       shown: Math.min(recruiting.length, MAX_SITES),
-      recruitingInPlace: recruiting.filter((entry) => entry.match === "city").length,
+      recruitingInPlace: recruiting.filter((entry) => entry.match === "city" || isWholeRegion(entry.site, placeLower)).length,
     },
     notRecruitingInPlace: notRecruitingNearby
       .slice(0, MAX_NOT_RECRUITING_NOTES)

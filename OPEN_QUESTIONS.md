@@ -1024,8 +1024,8 @@ Nobody has opened the submission form itself, which needs a sign-in.
 - **Missed when choosing the name, found on Dec 30 (UTC):** the challenge's own list has
   **Endpoint Primer** (`endpoint-primer.pages.dev`, by maxs2023), which explains the
   statistics words in trial results. It is a different name and a different job, but the topic
-  and the word "Primer" are shared, and Trial Primer's row will sit in the same list. Scott to
-  decide whether that is acceptable. Recommendation: keep the name.
+  and the word "Primer" are shared, and Trial Primer's row will sit in the same list. **Scott
+  decided on Dec 29 to keep Trial Primer.**
 - **Live checks at the new address, Dec 30 (UTC):** all passed (`docs/SUBMISSION.md` part 6).
 
 ### B37. Dec 29, 2026: two eval fails fixed in the instructions (0.8.2)
@@ -1051,6 +1051,20 @@ Nobody has opened the submission form itself, which needs a sign-in.
   "in place" given to the assistant is always 0, because the code counts city matches only.
   The sites themselves are listed correctly. Scott's decision: fix it after the rename is
   merged, in its own pull request.
+
+### B38. Dec 29, 2026: a search by state counts the whole state
+
+- **The bug (found under B37):** the count of recruiting sites "in place" matched cities only,
+  so it was always 0 for "Ohio", with Ohio sites listed beside it. The assistant could
+  repeat that 0. The page itself never showed the count.
+- **The fix, in `site/trials-api.js`:** when the place typed is only a state or a country, the
+  count takes in every recruiting site there. The whole place must match, so "Cleveland,
+  Ohio" still counts Cleveland only, and "West Virginia" is not Virginia.
+- **"New York" and "Washington"** name a city and a state. They are counted as the state,
+  so the count can include sites far from the city.
+- **Left as it was:** the separate list of sites that are not recruiting still covers the
+  visitor's city only. For a state it stays empty.
+- The instructions did not change, so their version stays at 0.8.2.
 
 ---
 
