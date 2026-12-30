@@ -1038,6 +1038,12 @@ Nobody has opened the submission form itself, which needs a sign-in.
 - **This is asking, not enforcing (W4).** The guard cannot see the chat, so code cannot check
   a fact against what the visitor typed. The page does list the facts it used, so the visitor
   can see a wrong one.
+- **Run again on Dec 30 (UTC):** 24/25, with E1 and P2 passing 3 of 3 (`eval/RESULTS.md`).
+  S5 failed, as on Dec 22: it asks for a real condition instead of searching a made-up word.
+- **Found in that run, not fixed:** when the place is a state, the count of recruiting sites
+  "in place" given to the assistant is always 0, because the code counts city matches only.
+  The sites themselves are listed correctly. Scott's decision: fix it after the rename is
+  merged, in its own pull request.
 
 ---
 

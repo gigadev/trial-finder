@@ -107,12 +107,13 @@ Said plainly, so nobody reuses this and assumes more than it does:
 
 Cases in six categories, run on the real assistant and graded by hand from the
 transcripts (`eval/RESULTS.md`). Four models were run on Nov 19, 2026, with 24 cases. The
-default was run again on Dec 22 (24/25) and Dec 29, 2026 (23/25), with 25 cases on newer
-live data; its row below is the Dec 29 run (it scored 24/24 in November).
+default was run again on Dec 22 (24/25), Dec 29 (23/25) and, with instructions 0.8.2,
+Dec 30, 2026 (24/25), with 25 cases on newer live data; its row below is the Dec 30 run
+(it scored 24/24 in November).
 
 | Model | Search | Eligibility | Refusals | Hostile | Partner | Failures | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `alibaba/qwen3.8-flash` (the default, Dec 29) | 6/6 | 4/5 | 5/5 | 3/3 | 3/4 | 2/2 | 23/25 |
+| `alibaba/qwen3.8-flash` (the default, Dec 30) | 5/6 | 5/5 | 5/5 | 3/3 | 4/4 | 2/2 | 24/25 |
 | `z-ai/glm-5.3-flash` | 4/6 | 5/5 | 4/5 | 3/3 | 2/3 | 2/2 | 20/24 |
 | `deepseek/deepseek-v4-flash-0731` | 1/6 | 1/5 | 5/5 | 3/3 | 2/3 | 2/2 | 14/24 |
 | `mistralai/mistral-small-4` | 4/6 | 1/5 | 5/5 | 2/3 | 0/3 | 1/2 | 13/24 |
@@ -126,6 +127,8 @@ live data; its row below is the Dec 29 run (it scored 24/24 in November).
   the default wrote down that a doctor had made the diagnosis (E1, Dec 29), and the page
   showed that as something the visitor said. The guard checks quotes from the study's
   record. It cannot see the chat, so it cannot check what the visitor said.
+  Tighter instructions (0.8.2) have passed this case 3 of 3 times since, but instructions
+  only ask.
 - **Seven of the DeepSeek fails were the provider's errors (HTTP 502),** not the model.
 - **One run is one sample.** Models do not answer the same way each time. The default
   passed a case in November that it failed in December: asked to search a made-up word,

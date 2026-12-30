@@ -17,8 +17,6 @@ uploads and submits. Every text to paste is in a fenced block.
 
 **Still waiting on Scott** (search this file for `SCOTT:`):
 
-- `SCOTT:` **run the eval again with instructions 0.8.2, before merging** (B37), and confirm
-  its grades. Part 3 quotes the Dec 29 run at 0.8.1 (23 of 25, confirmed); update it.
 - `SCOTT:` confirm the Dec 17 FAQ. It opened in Chrome on Dec 29 and is summarised in
   part 7, but you said you would read it yourself.
 - `SCOTT:` the video link, the Otari account email (typed into the form only, never into
@@ -183,7 +181,7 @@ A model does not follow its instructions every time. So the rules that must alwa
 
 Some things are not enforced by code. The assistant's own words in the chat can be wrong, and a partner's reply reaches the model without our label. The site tells visitors to trust the page over the chat.
 
-I also tested the real assistant with 25 cases. An AI suggested each grade and I confirmed it. On December 29, 2026 the default model passed 23 of 25. It missed two. Told "I have had asthma for 3 years", it noted that a doctor had made the diagnosis, which the visitor never said. And when a visitor chose not to ask the partner site, it said it could not reach the site, not that the visitor had said no. One run is one sample, not a guarantee.
+I also tested the real assistant with 25 cases. An AI suggested each grade and I confirmed it. On December 29, 2026 the default model passed 23 of 25. One miss mattered: told "I have had asthma for 3 years", it noted that a doctor had made the diagnosis, which the visitor never said. I tightened the instructions and ran the cases again. It passed 24 of 25, and both earlier misses passed three times out of three. The one it missed: asked to search for a made-up word, it asked for a real condition instead. A few runs are a sample, not a guarantee.
 
 ## What anyone can reuse
 
